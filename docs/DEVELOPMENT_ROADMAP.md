@@ -8,20 +8,30 @@
 - [x] Inspect upstream README and MIT license.
 - [x] Inspect dog dimensions, question array, persona array, and scoring functions.
 - [ ] Preserve an untouched copy of the upstream source in a clearly labelled legacy area.
-- [ ] Complete question-by-question and persona-by-persona review.
 
 ## Phase 1 — Product and algorithm specification
 
-- [ ] Confirm the final number of dog questions.
-- [ ] Review every question and answer weight.
-- [ ] Review all 12 persona definitions and vectors.
-- [ ] Define score normalization and report interpretation.
+- [x] Confirm the current 20-question dog questionnaire baseline (V1.5).
+- [x] Define six dimensions: SOC, COL, ENE, ALS, PRO, ADA.
+- [x] Define answer encoding, reverse-scored items, NULL/NA handling, and Q05 applicability.
+- [x] Define primary and auxiliary question weights.
+- [x] Define ten cross-question features and the 70/30 matching rule.
+- [x] Review all 12 archetype descriptions and reference vectors.
+- [x] Adopt Quiet Sentinel Scheme C as the active V1.1 prototype while retaining the original vector as history.
+- [x] Run a reproducible 1,000-sample synthetic simulation with a fixed seed.
+- [ ] Complete realistic correlated-scenario testing across all 12 archetypes.
+- [ ] Complete missing-answer, applicability, and coverage-threshold tests.
+- [ ] Approve customer-facing interpretation and result presentation.
 - [ ] Define the code redemption and report revisit policy.
-- [ ] Define the first-release report contents and card format.
-- [ ] Approve a versioned scoring specification.
 
-## Phase 2 — Technical foundation
+**Current specification files:** `docs/QUESTIONNAIRE_V1.5.md`, `docs/SCORING_MATRIX_V1.1.md`, `docs/PERSONALITY_PROFILES_V1.1.md`, `docs/SIMULATION_TEST_REPORT.md`.
 
+## Phase 2 — Result experience and technical foundation
+
+- [ ] Define the report information hierarchy and visual presentation.
+- [ ] Decide how to show the primary and secondary archetypes and their score gap.
+- [ ] Decide how to visualize six dimensions and how to handle unavailable/low-coverage dimensions.
+- [ ] Design the shareable personality card.
 - [ ] Create the React + TypeScript + Vite frontend.
 - [ ] Add the styling system and responsive design tokens.
 - [ ] Set up Supabase project, schema, and row-level security.
