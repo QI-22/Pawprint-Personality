@@ -2,7 +2,7 @@
 
 A purchase-code-unlocked dog personality assessment for Etsy customers.
 
-Pawprint Personality is being developed as a standalone web experience. Customers purchase the assessment through Etsy, receive a unique access code, complete the dog behaviour questionnaire on this website, and use the code to unlock their full personality report.
+Pawprint Personality is being developed as a standalone web experience. Customers purchase the assessment through Etsy, receive a unique access code, redeem it before starting the questionnaire, and then complete the assessment to receive their full personality report.
 
 **Payments happen on Etsy. This website will not process payments.**
 
@@ -10,10 +10,11 @@ Pawprint Personality is being developed as a standalone web experience. Customer
 
 1. Customer purchases the digital assessment on Etsy.
 2. The seller delivers a unique access code through Etsy's order messaging or digital-delivery workflow.
-3. Customer opens the assessment website and completes the questionnaire.
-4. Customer enters the access code.
-5. The server validates the code and unlocks the full report.
-6. Customer can view and download/share a personality card.
+3. Customer opens the assessment website and enters the access code before answering questions.
+4. The server validates the code and creates or restores the assessment record.
+5. Customer completes the questionnaire; progress is saved so they can resume later.
+6. The completed assessment immediately displays the full personality report. No second payment or second code entry is required.
+7. Customer can view, revisit, and download/share a personality card according to the access policy.
 
 The initial release will use manually issued codes. Code generation and fulfilment automation can be added after the core product is stable.
 
@@ -36,6 +37,8 @@ Technology choices will be revisited during implementation if the audit identifi
 ## Repository guide
 
 - `docs/PROJECT_OVERVIEW.md` — product scope, user journey, and release principles
+- `docs/ACCESS_CODE_HOMEPAGE_DESIGN.md` — approved HeadTilt Page A design and implementation requirements
+- `design/access-code-homepage.html` — responsive static HTML/CSS homepage prototype
 - `docs/PROJECT_AUDIT.md` — findings from the original PetTI codebase
 - `docs/SCORING_ANALYSIS.md` — current dog assessment dimensions and scoring logic
 - `docs/ETSY_WORKFLOW.md` — Etsy purchase, code delivery, and redemption flow
