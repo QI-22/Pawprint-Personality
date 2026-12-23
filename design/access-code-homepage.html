@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2b190f">
-<title>Pawprint Personality — Every pawprint tells a story</title>
+<title>HeadTilt Personality — Every pawprint tells a story</title>
 <meta name="description" content="Enter the access code from your Etsy purchase to begin your dog's personality assessment.">
 <style>
 :root{
@@ -27,7 +27,7 @@ body{font-family:Georgia,"Times New Roman",serif}
   background:var(--paper);color:var(--ink)
 }
 .brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-size:29px;letter-spacing:-1.3px}
-.brand-paw{width:25px;height:25px;display:block;color:#5b3923}
+.brand-mark{width:29px;height:29px;display:block;color:#5b3923;flex:none}
 .header-nav{display:flex;align-items:center;gap:22px;font:11px Arial,sans-serif;color:var(--muted-ink)}
 .header-nav a{color:inherit;text-decoration:none}
 .header-nav a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -48,13 +48,14 @@ body{font-family:Georgia,"Times New Roman",serif}
 }
 .paw-divider{display:flex;align-items:center;justify-content:center;gap:12px;width:54%;margin:17px 0 0;color:#e4cba9}
 .paw-divider::before,.paw-divider::after{content:"";height:1px;flex:1;background:rgba(235,211,179,.72)}
-.paw-divider svg{width:18px;height:18px;flex:none}
+.paw-divider svg{width:27px;height:27px;flex:none}
 .access-area{
-  position:absolute;z-index:2;top:58%;left:39%;width:32%;
-  display:flex;flex-direction:column;align-items:stretch;text-align:center;color:var(--cream)
+  position:absolute;z-index:5;top:58%;left:39%;width:32%;
+  display:flex;flex-direction:column;align-items:stretch;text-align:center;color:var(--cream);pointer-events:auto
 }
 .code-label{
-  margin:0 0 12px;font:700 11px/1.2 Arial,sans-serif;letter-spacing:.22em;color:#f3e2ca
+  width:100%;align-self:stretch;text-align:center;margin:0 0 12px;
+  font:700 11px/1.2 Arial,sans-serif;letter-spacing:.22em;color:#f3e2ca
 }
 .access-form{width:100%;display:flex;flex-direction:column;gap:10px}
 .access-form input{
@@ -65,6 +66,7 @@ body{font-family:Georgia,"Times New Roman",serif}
 .access-form input::placeholder{color:#8b7357;letter-spacing:.02em}
 .access-form input:focus{outline:2px solid #e5c89e;outline-offset:3px}
 .access-form button{
+  position:relative;z-index:6;pointer-events:auto;touch-action:manipulation;
   width:100%;min-height:52px;padding:0 14px;border:1px solid #6e3c27;border-radius:7px;
   background:var(--clay);color:#fff0dc;font:700 11px/1.2 Arial,sans-serif;letter-spacing:.12em;
   cursor:pointer;transition:background .18s ease,transform .18s ease
@@ -77,13 +79,13 @@ body{font-family:Georgia,"Times New Roman",serif}
   background:var(--espresso);color:#d6bd9c;text-align:center
 }
 .footer-brand{display:flex;align-items:center;gap:7px;font:22px Georgia,serif;letter-spacing:-.7px}
-.footer-brand svg{width:20px;height:20px}
+.footer-mark{width:25px;height:25px;display:block;flex:none}
 .footer-tagline{font:9px/1.4 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e2c9a7}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:640px){
   .site-header{height:58px;padding:0 17px}
   .brand{font-size:24px;gap:7px}
-  .brand-paw{width:22px;height:22px}
+  .brand-mark{width:25px;height:25px}
   .header-nav{gap:12px;font-size:9px}
   .header-divider{height:14px}
   .hero{aspect-ratio:4/5;min-height:490px}
@@ -117,34 +119,22 @@ body{font-family:Georgia,"Times New Roman",serif}
 <body>
 <div class="site-shell">
   <header class="site-header">
-    <a class="brand" href="./" aria-label="Pawprint Personality home">
-      <svg class="brand-paw" viewBox="0 0 40 40" aria-hidden="true">
-        <ellipse cx="20" cy="25" rx="10" ry="8.2" fill="currentColor"/>
-        <ellipse cx="8.5" cy="15" rx="4.2" ry="5.2" transform="rotate(-22 8.5 15)" fill="currentColor"/>
-        <ellipse cx="17.5" cy="9.5" rx="4.1" ry="5.2" transform="rotate(-7 17.5 9.5)" fill="currentColor"/>
-        <ellipse cx="27" cy="10.5" rx="4.1" ry="5.2" transform="rotate(12 27 10.5)" fill="currentColor"/>
-        <ellipse cx="34" cy="17" rx="4.1" ry="5.1" transform="rotate(25 34 17)" fill="currentColor"/>
-      </svg>
-      pawprint.
+    <a class="brand" href="./" aria-label="HeadTilt Personality home">
+      <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="HeadTilt tilted dog profile"><g transform="rotate(-17 24 24)" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 36.8c-2.7-3.5-3.9-8.2-3.1-13.1.9-6.7 5.5-12.2 12.1-13.8 5.5-1.3 10.7 1.2 12.8 5.9 3.8.6 7.2 2.7 8.1 5.6.8 2.6-1.4 4.7-5.1 5.1l-2.6 5.3c-2.1 4.2-6.3 6.7-11.5 6.7-4.3 0-7.8-1.1-10.7-1.7Z"/><path d="M19.2 12.1c-3.8-4.2-9.2-3.8-10.5.2-1.1 3.4 1.2 8.7 5.5 11.4"/><path d="M35.2 16.2c1.2 1.1 2.1 2.3 2.7 3.8M36.8 26.6c-1.6 1.4-3.7 2-6.2 1.9M28.2 31.7c-1.4.8-3 .9-4.4.5"/><circle cx="29.4" cy="19.8" r="1.05" fill="currentColor" stroke="none"/><path d="M40.1 22.1c1.1-.1 1.8.4 1.9 1.2.1.8-.6 1.4-1.7 1.6"/></g></svg>
+      HeadTilt
     </a>
     <nav class="header-nav" aria-label="Main navigation">
-      <a href="#about">About</a><span class="header-divider" aria-hidden="true"></span><a href="#faq">FAQ</a>
+      <a href="#faq">FAQ</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero" aria-label="Pawprint access-code envelope">
+    <section class="hero" aria-label="HeadTilt access-code envelope">
       <img class="hero-photo" src="../background.jpeg" alt="A puppy paw resting on a warm brown paper envelope on dark woven fabric">
       <div class="hero-copy">
         <h1 class="hero-title">Every pawprint<br>tells a story.</h1>
         <div class="paw-divider" aria-hidden="true">
-          <svg viewBox="0 0 40 40">
-            <ellipse cx="20" cy="25" rx="10" ry="8.2" fill="currentColor"/>
-            <ellipse cx="8.5" cy="15" rx="4.2" ry="5.2" transform="rotate(-22 8.5 15)" fill="currentColor"/>
-            <ellipse cx="17.5" cy="9.5" rx="4.1" ry="5.2" transform="rotate(-7 17.5 9.5)" fill="currentColor"/>
-            <ellipse cx="27" cy="10.5" rx="4.1" ry="5.2" transform="rotate(12 27 10.5)" fill="currentColor"/>
-            <ellipse cx="34" cy="17" rx="4.1" ry="5.1" transform="rotate(25 34 17)" fill="currentColor"/>
-          </svg>
+          <svg class="divider-mark" viewBox="0 0 48 48" role="img" aria-label="HeadTilt tilted dog profile"><g transform="rotate(-17 24 24)" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 36.8c-2.7-3.5-3.9-8.2-3.1-13.1.9-6.7 5.5-12.2 12.1-13.8 5.5-1.3 10.7 1.2 12.8 5.9 3.8.6 7.2 2.7 8.1 5.6.8 2.6-1.4 4.7-5.1 5.1l-2.6 5.3c-2.1 4.2-6.3 6.7-11.5 6.7-4.3 0-7.8-1.1-10.7-1.7Z"/><path d="M19.2 12.1c-3.8-4.2-9.2-3.8-10.5.2-1.1 3.4 1.2 8.7 5.5 11.4"/><path d="M35.2 16.2c1.2 1.1 2.1 2.3 2.7 3.8M36.8 26.6c-1.6 1.4-3.7 2-6.2 1.9M28.2 31.7c-1.4.8-3 .9-4.4.5"/><circle cx="29.4" cy="19.8" r="1.05" fill="currentColor" stroke="none"/><path d="M40.1 22.1c1.1-.1 1.8.4 1.9 1.2.1.8-.6 1.4-1.7 1.6"/></g></svg>
         </div>
       </div>
 
@@ -153,7 +143,7 @@ body{font-family:Georgia,"Times New Roman",serif}
         <form class="access-form" id="accessForm">
           <label class="sr-only" for="accessCode">Your access code</label>
           <input id="accessCode" name="accessCode" type="text" placeholder="Enter your code..." autocomplete="off" autocapitalize="characters" spellcheck="false" required>
-          <button type="submit">UNLOCK YOUR ASSESSMENT&nbsp; →</button>
+          <button id="unlockButton" type="submit">UNLOCK YOUR ASSESSMENT&nbsp; →</button>
         </form>
         <p class="helper" id="message" role="status" aria-live="polite">Your code is included with your Etsy purchase.</p>
       </section>
@@ -162,14 +152,8 @@ body{font-family:Georgia,"Times New Roman",serif}
 
   <footer class="site-footer">
     <div class="footer-brand">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <ellipse cx="20" cy="25" rx="10" ry="8.2" fill="currentColor"/>
-        <ellipse cx="8.5" cy="15" rx="4.2" ry="5.2" transform="rotate(-22 8.5 15)" fill="currentColor"/>
-        <ellipse cx="17.5" cy="9.5" rx="4.1" ry="5.2" transform="rotate(-7 17.5 9.5)" fill="currentColor"/>
-        <ellipse cx="27" cy="10.5" rx="4.1" ry="5.2" transform="rotate(12 27 10.5)" fill="currentColor"/>
-        <ellipse cx="34" cy="17" rx="4.1" ry="5.1" transform="rotate(25 34 17)" fill="currentColor"/>
-      </svg>
-      pawprint.
+      <svg class="footer-mark" viewBox="0 0 48 48" role="img" aria-label="HeadTilt tilted dog profile"><g transform="rotate(-17 24 24)" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 36.8c-2.7-3.5-3.9-8.2-3.1-13.1.9-6.7 5.5-12.2 12.1-13.8 5.5-1.3 10.7 1.2 12.8 5.9 3.8.6 7.2 2.7 8.1 5.6.8 2.6-1.4 4.7-5.1 5.1l-2.6 5.3c-2.1 4.2-6.3 6.7-11.5 6.7-4.3 0-7.8-1.1-10.7-1.7Z"/><path d="M19.2 12.1c-3.8-4.2-9.2-3.8-10.5.2-1.1 3.4 1.2 8.7 5.5 11.4"/><path d="M35.2 16.2c1.2 1.1 2.1 2.3 2.7 3.8M36.8 26.6c-1.6 1.4-3.7 2-6.2 1.9M28.2 31.7c-1.4.8-3 .9-4.4.5"/><circle cx="29.4" cy="19.8" r="1.05" fill="currentColor" stroke="none"/><path d="M40.1 22.1c1.1-.1 1.8.4 1.9 1.2.1.8-.6 1.4-1.7 1.6"/></g></svg>
+      HeadTilt
     </div>
     <div class="footer-tagline">A little discovery, a lot of wagging.</div>
   </footer>
@@ -184,13 +168,14 @@ body{font-family:Georgia,"Times New Roman",serif}
 const accessForm = document.getElementById("accessForm");
 const accessCode = document.getElementById("accessCode");
 const statusMessage = document.getElementById("message");
+const unlockButton = document.getElementById("unlockButton");
 
 accessCode.addEventListener("input", () => {
   accessCode.value = accessCode.value.toUpperCase().replace(/\s+/g, "");
 });
 
-accessForm.addEventListener("submit", (event) => {
-  event.preventDefault();
+function handleUnlock(event) {
+  if (event) event.preventDefault();
 
   if (!accessCode.value.trim()) {
     statusMessage.textContent = "Please enter the access code from your Etsy purchase.";
@@ -199,7 +184,9 @@ accessForm.addEventListener("submit", (event) => {
   }
 
   statusMessage.textContent = "Preview only — secure access-code verification is not connected yet.";
-});
+}
+accessForm.addEventListener("submit", handleUnlock);
+unlockButton.addEventListener("click", handleUnlock);
 </script>
 </body>
 </html>
