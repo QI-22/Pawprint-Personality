@@ -111,11 +111,11 @@ Let the dog's six-dimension vector be \(D\), and a persona's reference vector be
 
 \[
 D' = D - 50, \qquad T' = T - 50
-]
+\]
 
 \[
 S_D = 50(1 + Cosine(D', T'))
-]
+\]
 
 The resulting similarity is on a 0–100 scale. If either vector has zero magnitude, use a neutral similarity of 50 for that comparison and lower the confidence/coverage interpretation. Missing dimensions must not be filled with zero. Compare only dimensions available for the dog and the corresponding persona, and disclose reduced coverage.
 
@@ -137,7 +137,7 @@ When at least 6 of the 10 cross-features are valid:
 Match = 0.70S_D + 0.30S_X
 \]
 
-When fewer than 6 cross-features are valid, use (S_D) only. Do not renormalize a partial cross-feature score into the 30% share.
+When fewer than 6 cross-features are valid, use \\(S_D\\) only. Do not renormalize a partial cross-feature score into the 30% share.
 
 The match value is a relative similarity score, not a probability, percentile, or scientifically calibrated confidence score. Persona match values do not need to sum to 100%.
 
