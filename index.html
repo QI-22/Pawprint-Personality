@@ -39,7 +39,7 @@ body{font-family:Georgia,"Times New Roman",serif}
 .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-1}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(25,13,7,.04),rgba(25,13,7,.08));z-index:0}
 .hero-copy{
-  position:absolute;z-index:1;top:21%;left:27%;width:46%;
+  position:absolute;z-index:1;top:19.5%;left:27%;width:46%;
   display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--cream)
 }
 .hero-title{
@@ -50,7 +50,7 @@ body{font-family:Georgia,"Times New Roman",serif}
 .paw-divider::before,.paw-divider::after{content:"";height:1px;flex:1;background:rgba(235,211,179,.72)}
 .paw-divider .divider-mark{width:44px;height:37px;flex:none;display:block;fill:currentColor;overflow:visible}
 .access-area{
-  position:absolute;z-index:5;top:51%;left:37.2222%;width:25.5555%;
+  position:absolute;z-index:5;top:49.5%;left:38.8194%;width:22.3611%;
   display:flex;flex-direction:column;align-items:stretch;text-align:center;color:var(--cream);pointer-events:auto
 }
 .code-label{
@@ -65,7 +65,7 @@ body{font-family:Georgia,"Times New Roman",serif}
 }
 .access-form input::placeholder{color:#8b7357;letter-spacing:.02em}
 .access-form input:focus{outline:2px solid #e5c89e;outline-offset:3px}
-.access-form button{
+.access-form button{white-space:nowrap;
   position:relative;z-index:6;pointer-events:auto;touch-action:manipulation;
   width:100%;min-height:52px;padding:0 14px;border:1px solid #6e3c27;border-radius:7px;
   background:var(--clay);color:#fff0dc;font:700 11px/1.2 Arial,sans-serif;letter-spacing:.12em;
@@ -91,10 +91,10 @@ body{font-family:Georgia,"Times New Roman",serif}
   .hero{aspect-ratio:4/5;min-height:490px}
   .hero-photo{object-fit:cover;object-position:51% center}
   .hero::after{background:linear-gradient(180deg,rgba(25,13,7,.02),rgba(25,13,7,.16))}
-  .hero-copy{top:18%;left:8%;width:84%}
+  .hero-copy{top:16.5%;left:8%;width:84%}
   .hero-title{max-width:340px;font-size:clamp(29px,8vw,36px);line-height:1.08}
   .paw-divider{width:48%;margin-top:13px}
-  .access-area{top:50%;left:26.6667%;width:46.6666%}
+  .access-area{top:48.5%;left:29.1667%;width:41.6666%}
   .code-label{font-size:10px;margin-bottom:10px}
   .access-form{gap:9px}
   .access-form input{height:47px;font-size:13px}
@@ -107,8 +107,8 @@ body{font-family:Georgia,"Times New Roman",serif}
 @media(max-width:360px){
   .header-nav{gap:8px;font-size:8px}
   .hero{min-height:455px}
-  .hero-copy{top:17%}
-  .access-area{top:49%;left:26.6667%;width:46.6666%}
+  .hero-copy{top:15.5%}
+  .access-area{top:47.5%;left:29.1667%;width:41.6666%}
   .access-form input,.access-form button{height:44px;min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){
