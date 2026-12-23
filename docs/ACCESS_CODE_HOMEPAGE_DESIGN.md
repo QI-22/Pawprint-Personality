@@ -1,12 +1,13 @@
 # HeadTilt — Access-Code Homepage Design
 
 ## Status
-Approved visual direction for Page A (access-code entry). This is a static HTML/CSS visual prototype; server-side code validation is not connected.
+Approved visual direction for Page A (access-code entry). This is a responsive static HTML/CSS visual prototype; server-side code validation is not connected.
 
 ## Brand-name scope
-- The Page A wordmark is **HeadTilt**.
-- Keep the existing Page A composition and copy otherwise unchanged.
-- This decision applies to Page A only. It does not rename the repository, scoring documents, questionnaire, or report brand architecture.
+- The Page A wordmark is **HeadTilt.**
+- Main headline: **Every HeadTilt tells a story.**
+- Keep the existing Page A composition and all other copy and visual details unchanged.
+- This decision applies to Page A only. It does not rename the repository, questionnaire, scoring documents, or future report architecture.
 
 ## Visual reference
 Use the user's supplied BONDIR stationery reference as the art-direction source:
@@ -19,7 +20,7 @@ Use the user's supplied BONDIR stationery reference as the art-direction source:
 
 ## Page A copy
 - Wordmark: **HeadTilt.**
-- Main headline: **Every pawprint tells a story.**
+- Main headline: **Every HeadTilt tells a story.**
 - Field label: **YOUR ACCESS CODE**
 - Placeholder: **Enter your code...**
 - Primary action: **UNLOCK YOUR ASSESSMENT →**
@@ -27,7 +28,13 @@ Use the user's supplied BONDIR stationery reference as the art-direction source:
 - Footer wordmark: **HeadTilt.**
 - Footer tagline: **A LITTLE DISCOVERY, A LOT OF WAGGING.**
 
-The headline intentionally retains the word “pawprint”; only the brand wordmark changes from Pawprint to HeadTilt.
+Only the brand wordmark and main headline use HeadTilt; the remaining copy and layout are unchanged.
+
+## Responsive behaviour
+- Single-file HTML/CSS with no build step or external frontend dependency.
+- Responsive viewport and mobile breakpoint included.
+- Can be opened directly as a static HTML page on desktop and mobile browsers.
+- A root-level `index.html` mirrors the design file for GitHub Pages hosting.
 
 ## User journey
 1. Customer purchases the assessment on Etsy.
@@ -46,5 +53,6 @@ The headline intentionally retains the word “pawprint”; only the brand wordm
 - This static prototype's button is intentionally not connected to a backend and must not be presented as a working validator.
 
 ## Files
-- Prototype: `design/access-code-homepage.html`
+- Browser entry point: `index.html`
+- Design prototype: `design/access-code-homepage.html`
 - This specification: `docs/ACCESS_CODE_HOMEPAGE_DESIGN.md`
