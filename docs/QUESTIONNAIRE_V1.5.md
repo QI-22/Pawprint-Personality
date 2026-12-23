@@ -198,7 +198,7 @@ Measures adjustment to unfamiliar environments and changes in routine, plus reco
 
 **备注：** Q10 测初始反应，Q18 测事件结束后的恢复速度。不要求主人故意制造惊吓事件。
 
-#### Q19. 当你用平常、明确的方式制止狗狗做一件它已经知道不应该做的事情时，它通常会怎样反应？
+### Additional items — placed at the end of the questionnaire\n\nQ19 is assigned to **COL — Cooperation & Learning** in the scoring model, even though it appears after the ADA questions in the customer-facing sequence.\n\n#### Q19. 当你用平常、明确的方式制止狗狗做一件它已经知道不应该做的事情时，它通常会怎样反应？
 - A 明显明白你的提示，会马上停止，并通常不再继续。
 - B 通常会停止，但有时需要再次提醒。
 - C 有时会停止，有时仍会继续，反应不太稳定。
@@ -206,7 +206,7 @@ Measures adjustment to unfamiliar environments and changes in routine, plus reco
 
 **备注：** 只观察已经学过、主人平时持续使用一致提示的规则；不建议恐吓、严厉责骂或惩罚测试。不推断狗狗具有人类意义上的道德判断。
 
-#### Q20. 当狗狗需要独自在家一段平常的时间，而家里没有熟悉的人陪伴时，它通常会怎样？
+Q20 is assigned to **ADA — Adaptability & Recovery**.\n\n#### Q20. 当狗狗需要独自在家一段平常的时间，而家里没有熟悉的人陪伴时，它通常会怎样？
 - A 通常能够平静地独处，休息或自行安排活动。
 - B 刚开始可能会注意到主人离开，但之后通常能安静下来。
 - C 可能会持续寻找主人、守在门口或表现出明显的不安。
