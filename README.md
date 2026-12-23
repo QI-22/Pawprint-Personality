@@ -20,7 +20,7 @@ The initial release will use manually issued codes. Code generation and fulfilme
 
 ## Current development status
 
-The product specification and editable Page A access-code homepage prototype are in place. The current landing page is a static HTML/CSS/SVG implementation; secure code validation, assessment persistence, and the production application are not yet connected. The original PetTI project is being reviewed as a reference implementation; its code has not yet been integrated into the production application.
+The product specification and editable Page A access-code homepage prototype are in place. The current landing page is an editable HTML implementation using a repository-hosted photographic scene asset; CSS is limited to layout and responsive positioning; secure code validation, assessment persistence, and the production application are not yet connected. The original PetTI project is being reviewed as a reference implementation; its code has not yet been integrated into the production application.
 
 The first release is dog-focused. Cat and rabbit experiences from the upstream project are outside the initial commercial scope unless explicitly added later.
 
