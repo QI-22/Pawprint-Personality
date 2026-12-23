@@ -1,48 +1,42 @@
 # Page A — Access-code landing page
 
-## Approved visual reference
+## Approved visual direction
 
-The approved visual target is the **left-hand page** in the Pawprint stationery mockup: a warm cream header above a dark walnut woven-fabric scene, a large brown envelope, a centered cream headline, the access-code field and terracotta action button on the envelope, a golden puppy paw entering from the lower-left corner, and a small Pawprint signature near the bottom.
+The Page A reference is the lower envelope photograph supplied by the user: a warm brown envelope on dark woven fabric, with a puppy paw resting on the lower-left edge. The page uses the same tactile stationery mood as the BONDIR reference, adapted to Pawprint Personality.
 
-The page copy is:
-- Headline: **Every pawprint tells a story.**
+## Approved copy
+
+- Campaign headline: **Every pawprint tells a story.**
+- Supporting line: **Discover the little things that make your dog wonderfully unique.**
 - Field label: **YOUR ACCESS CODE**
 - Input placeholder: **Enter your code...**
 - Primary action: **UNLOCK YOUR ASSESSMENT**
 - Helper: **Your unique code is included with your Etsy purchase.**
-- Brand line: **A little discovery, a lot of wagging.**
 
-## Source files
+## Files
 
-- `index.html` — current root landing page.
-- `design/access-code-homepage.html` — standalone editable design prototype. It intentionally mirrors the root page so the design can be opened independently.
+- `index.html` — root entry page.
+- `design/access-code-homepage.html` — standalone editable prototype.
+- `assets/pawprint-envelope-photo.b64` — photographic envelope-and-paw visual asset (base64-encoded JPEG).
 
-## Implementation
+## Implementation rules
 
-The page is composed from editable HTML, CSS and inline SVG. It is not a flattened screenshot.
+- The envelope, fabric texture, paw and stationery appearance must come from image assets.
+- Do not recreate photographic texture, envelope folds, paper grain, shadows or the paw with CSS gradients, pseudo-elements, SVG drawings or CSS effects.
+- HTML owns all copy, form labels, input controls, buttons and status messages, so these remain editable.
+- CSS is limited to page layout, positioning, responsive sizing, typography and accessible focus states. It is not used to draw the scene.
+- The photo asset is loaded from the separate `assets/pawprint-envelope-photo.b64` file and can be replaced independently of the HTML.
 
-### Editable elements
+## Responsive layout
 
-- Header, Pawprint wordmark and navigation: HTML and inline SVG.
-- Dark woven-fabric background: layered CSS gradients and SVG turbulence texture.
-- Envelope body and folded flap: CSS gradients, layers, shadows and clip-path geometry.
-- Main campaign headline, access-code label, input, action button and helper message: native HTML.
-- Puppy paw: inline SVG paths, gradients, fur strokes and shadow.
-- Bottom Pawprint signature and footer: HTML and inline SVG.
-- Responsive layout: CSS breakpoints for desktop, tablet and narrow mobile screens.
+Desktop keeps the envelope photograph at its original landscape ratio. On narrow screens, the photo is cropped around the envelope and paw and the editable text/form overlays are enlarged for touch input.
 
-## Responsive behaviour
+## Validation and security
 
-The envelope scene scales with the viewport. The access-code form remains a real, keyboard-accessible HTML form. The page includes visible focus styling, a screen-reader label, a live status message and reduced-motion support.
+The current submit handler is preview-only. It does not validate, consume or unlock a real access code. Production must call a server-side validation endpoint; valid codes and validation secrets must never be embedded in frontend JavaScript.
 
-## Interaction and security status
+The agreed customer flow remains: Etsy purchase → receive one access code → validate before the questionnaire → save and restore progress → show the complete report immediately after the final answer. No second code entry or additional payment is required.
 
-The submit handler is **preview-only**. It does not validate, consume, or unlock a real access code. Before production, connect the form to a server-side entitlement-validation endpoint. Never store valid codes or validation secrets in frontend JavaScript.
+## Fidelity note
 
-The production flow remains:
-
-Etsy purchase → receive code → enter code on Page A → server validates or restores the existing assessment → start/resume questionnaire → full report appears after completion without a second payment or second code entry.
-
-## Visual fidelity note
-
-The HTML/CSS/SVG implementation is designed to closely reproduce the approved mockup while keeping text, layout, shapes and controls editable. Exact pixel parity cannot be guaranteed across all browsers, operating systems, font installations and viewport sizes. The puppy paw is editable vector artwork rather than a photograph; this preserves scalability and editability but is not a literal photographic cutout.
+The supplied photograph is used as the visual asset rather than being redrawn in CSS. HTML text and controls remain editable. Exact pixel parity can vary with browser fonts and viewport dimensions; the layout preserves the photographic composition and adapts the overlay positions for mobile.
