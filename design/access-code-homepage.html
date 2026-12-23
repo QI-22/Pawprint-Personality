@@ -69,7 +69,7 @@
 </main>
 <script>
 const form=document.getElementById("accessForm"),message=document.getElementById("message"),codeInput=document.getElementById("accessCode");
-codeInput.addEventListener("input",()=>{codeInput.value=codeInput.value.toUpperCase().replace(/\\s+/g,"");});
+codeInput.addEventListener("input",()=>{codeInput.value=codeInput.value.toUpperCase().replace(/\s+/g,"");});
 form.addEventListener("submit",event=>{event.preventDefault();if(!codeInput.value.trim()){message.textContent="Please enter the access code from your Etsy purchase.";codeInput.focus();return;}message.textContent="Preview only — secure code verification will be connected before launch.";});
 </script>
 </body>
