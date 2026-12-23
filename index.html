@@ -1,75 +1,118 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ead9bd">
-<title>Pawprint Personality — Every pawprint tells a story</title>
-<style>
-:root{color-scheme:light;--ink:#382316;--cream:#f3e7d2;--paper:#d8bd99;--brown:#59351f;--rust:#984b2d;--gold:#c9a66a}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#e9ddc9;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
-.site-header{height:76px;padding:0 clamp(22px,5vw,68px);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(110deg,#f4ead9,#e9dcc7);border-bottom:1px solid rgba(79,48,27,.16);box-shadow:0 2px 12px rgba(57,35,20,.08)}
-.wordmark{font-size:clamp(27px,3vw,35px);letter-spacing:-.06em;color:#4b2d1b;text-decoration:none}
-.wordmark:before{content:"🐾";font-family:Arial,sans-serif;font-size:.7em;margin-right:10px}
-.nav{display:flex;gap:26px;font:12px Arial,sans-serif;letter-spacing:.07em}
-.nav a{color:#63442e;text-decoration:none}
-main{width:min(100% - 30px,980px);margin:28px auto 34px}
-.envelope-stage{position:relative;isolation:isolate;min-height:min(820px,calc(100vh - 140px));padding:clamp(30px,6vw,68px) 22px 38px;display:grid;place-items:center;overflow:hidden;border-radius:5px;background:
-radial-gradient(ellipse at 16% 18%,rgba(180,137,91,.18),transparent 35%),
-radial-gradient(ellipse at 80% 76%,rgba(0,0,0,.48),transparent 48%),
-repeating-linear-gradient(92deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px),
-repeating-linear-gradient(4deg,rgba(0,0,0,.035) 0 1px,transparent 1px 5px),#24160f;
-box-shadow:0 18px 38px rgba(49,29,16,.2)}
-.envelope{position:relative;width:min(100%,690px);min-height:610px;padding:86px 34px 76px;display:flex;flex-direction:column;align-items:center;text-align:center;isolation:isolate;overflow:visible;
-background:linear-gradient(145deg,#a9784c 0%,#86572f 45%,#704323 100%);
-border:1px solid rgba(244,218,178,.42);border-radius:4px 4px 3px 3px;
-box-shadow:0 24px 38px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.28)}
-.envelope:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:53%;background:linear-gradient(155deg,#c79a68,#9b6a40 70%,#79502f);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 3px 3px rgba(45,25,13,.24))}
-.envelope:after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:57%;background:linear-gradient(28deg,#694021,#9b693e);clip-path:polygon(0 100%,50% 0,100% 100%);opacity:.96}
-.envelope-texture{position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.42;background:repeating-linear-gradient(87deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px),repeating-linear-gradient(3deg,rgba(45,25,13,.035) 0 1px,transparent 1px 5px)}
-.headline{max-width:540px;margin:0 0 15px;color:#f5e7d0;font-size:clamp(35px,5vw,58px);font-weight:400;line-height:1.06;letter-spacing:-.035em;text-shadow:0 2px 7px rgba(44,24,12,.18)}
-.subheadline{max-width:440px;margin:0 auto 22px;color:rgba(247,233,211,.9);font-size:clamp(15px,1.8vw,19px);line-height:1.5}
-.paw-divider{display:flex;align-items:center;gap:14px;margin:0 0 30px;color:#ead0a5}
-.paw-divider:before,.paw-divider:after{content:"";width:66px;height:1px;background:rgba(239,216,180,.55)}
-.paw-divider svg{width:22px;height:22px;fill:currentColor}
-.code-form{position:relative;z-index:2;width:min(100%,390px);padding:18px 18px 17px;border:1px solid rgba(255,246,226,.55);border-radius:13px;background:linear-gradient(145deg,#f5e8d2,#e8d4b7);box-shadow:0 8px 22px rgba(39,21,11,.2),inset 0 1px rgba(255,255,255,.8)}
-.code-label{display:block;margin:0 0 12px;color:#4a3020;font:600 11px Arial,sans-serif;letter-spacing:.2em}
-.code-input{width:100%;height:54px;padding:0 16px;border:1px solid #cbb394;border-radius:7px;outline:none;background:#f8efdf;color:#422b1b;font:16px Georgia,serif;box-shadow:inset 0 2px 4px rgba(69,43,23,.08)}
-.code-input::placeholder{color:#a28a6d}
-.code-input:focus{border-color:#a66a42;box-shadow:0 0 0 3px rgba(166,106,66,.15)}
-.submit-button{width:100%;min-height:54px;margin-top:12px;border:1px solid rgba(255,226,192,.25);border-radius:7px;color:#fff1dd;background:linear-gradient(#a95b36,#884326);font:600 11px Arial,sans-serif;letter-spacing:.13em;cursor:pointer;box-shadow:0 6px 13px rgba(40,20,10,.2),inset 0 1px rgba(255,255,255,.17)}
-.submit-button span{padding-left:9px;font-size:17px;vertical-align:-1px}
-.helper{margin:12px 0 0;color:#62472f;font:11px/1.5 Arial,sans-serif}
-.dog-paw{position:absolute;z-index:4;left:max(-12px,calc(50% - 440px));bottom:38px;width:clamp(150px,23vw,245px);transform:rotate(-20deg);filter:drop-shadow(0 13px 10px rgba(0,0,0,.42));pointer-events:none}
-.dog-paw svg{display:block;width:100%;height:auto;overflow:visible}
-.site-footer{margin:22px 0 0;text-align:center;color:#ead7b8}
-.footer-brand{font-size:26px;letter-spacing:-.04em}
-.footer-tagline{margin-top:6px;font:9px Arial,sans-serif;letter-spacing:.2em;color:rgba(241,224,197,.78)}
-.prototype-note{margin:15px 0 0;color:rgba(241,224,197,.45);font:10px Arial,sans-serif}
-@media(max-width:620px){.site-header{height:64px}.nav{gap:14px;font-size:10px}main{width:min(100% - 16px,520px);margin:12px auto 22px}.envelope-stage{min-height:720px;padding:35px 12px 40px}.envelope{min-height:590px;padding:74px 18px 66px}.headline{font-size:clamp(34px,9vw,46px)}.subheadline{font-size:15px}.dog-paw{left:-16px;bottom:28px;width:145px}.code-form{padding:15px 13px}.footer-brand{font-size:23px}}
-@media(prefers-reduced-motion:no-preference){.submit-button{transition:transform .18s ease,filter .18s ease}.submit-button:hover{transform:translateY(-1px);filter:brightness(1.06)}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24160f">
+  <title>Pawprint Personality — Every pawprint tells a story</title>
+  <meta name="description" content="Unlock your dog's personality assessment with your Pawprint access code.">
+  <style>
+    :root {
+      --ink:#2b1b12; --cream:#f2e4cf; --paper:#dfc7a8;
+      --brown:#5b351f; --rust:#9a5938; --gold:#c5a36c;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:#21150f;color:var(--cream)}
+    body{font-family:Georgia,"Times New Roman",serif}
+    .page{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:22px 18px 30px;
+      background:radial-gradient(ellipse at 50% 0%,#493020 0,#2c1c13 48%,#1c120d 100%)}
+    .topbar{width:min(100%,1040px);display:flex;justify-content:space-between;align-items:center;padding:4px 2px 17px}
+    .brand{font-size:25px;letter-spacing:-1.2px;color:#f0dfc6;text-decoration:none}
+    .brand span{color:#c9a978}
+    .top-note{font:10px/1.4 Arial,sans-serif;letter-spacing:.19em;color:#cbb99e;text-transform:uppercase}
+    .scene{width:min(100%,960px);position:relative;aspect-ratio:640/376;overflow:hidden;isolation:isolate;
+      background:#68452f url("") center/100% 100% no-repeat;box-shadow:0 25px 70px #100a06a8;border:1px solid #c5a47b44}
+    .scene::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 50px #2c160b22}
+    .letter{
+      position:absolute;left:20.4%;top:6.2%;width:64.5%;height:48%;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+      padding:2.5% 4% 2%;
+      color:#2e2118;
+      background:linear-gradient(145deg,rgba(232,211,181,.99),rgba(216,190,157,.99));
+      border:1px solid rgba(111,75,45,.48);
+      box-shadow:0 2px 7px #2b170c30,inset 0 0 0 5px rgba(246,230,205,.18);
+    }
+    .letter::before{content:"";position:absolute;inset:8px;border:1px solid rgba(110,77,49,.22);pointer-events:none}
+    .eyebrow{font:600 clamp(7px,.9vw,10px)/1.2 Arial,sans-serif;letter-spacing:.2em;color:#825638;text-transform:uppercase;margin-bottom:1.4%}
+    h1{font-size:clamp(15px,2.5vw,31px);line-height:1.08;font-weight:400;letter-spacing:-.035em;margin:0 0 1.4%;max-width:95%}
+    .intro{font-size:clamp(8px,1.05vw,12px);line-height:1.45;max-width:88%;margin:0 0 2%;color:#5b4532}
+    .access{width:min(82%,390px);display:grid;grid-template-columns:1fr auto;gap:6px;position:relative;z-index:1}
+    .access input{min-width:0;height:clamp(27px,4vw,39px);border:1px solid #9e8465;background:#f5ead8;color:#382719;
+      padding:0 11px;font:11px Arial,sans-serif;letter-spacing:.08em;outline:none}
+    .access input::placeholder{color:#9a8267}
+    .access input:focus{border-color:#75482c;box-shadow:0 0 0 2px #9a593833}
+    .access button{height:clamp(27px,4vw,39px);border:1px solid #75452c;background:#855034;color:#f8ead6;
+      padding:0 13px;font:600 clamp(7px,.85vw,10px) Arial,sans-serif;letter-spacing:.08em;cursor:pointer;white-space:nowrap}
+    .access button:hover{background:#6e4029}
+    .error{min-height:13px;margin-top:5px;color:#813d2a;font:10px Arial,sans-serif}
+    .envelope-brand{
+      position:absolute;left:42%;top:76%;width:23%;height:17%;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;text-align:center;color:#ead5b6;
+      background:linear-gradient(145deg,rgba(91,53,31,.97),rgba(75,42,25,.97));
+      border:1px solid rgba(220,185,137,.18);box-shadow:0 2px 8px #27130840;
+    }
+    .envelope-brand strong{font-size:clamp(13px,2.2vw,25px);font-weight:400;letter-spacing:-.045em}
+    .envelope-brand small{font-size:clamp(5px,.7vw,8px);line-height:1.15;letter-spacing:.04em;margin-top:2px;color:#d8c09e}
+    .bottomline{width:min(100%,960px);display:flex;justify-content:space-between;gap:12px;padding:14px 2px 0;
+      color:#b9a487;font:9px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+    .bottomline span:last-child{letter-spacing:.08em;text-align:right}
+    @media(max-width:620px){
+      .page{padding:12px 8px 22px}.topbar{padding:3px 3px 11px}.brand{font-size:21px}.top-note{font-size:8px}
+      .scene{width:100%;aspect-ratio:640/376}
+      .letter{left:19.5%;top:5.8%;width:66.5%;height:49%;padding:2% 2% 1.5%}
+      .eyebrow{font-size:6px;margin-bottom:1%}
+      h1{font-size:clamp(12px,3.2vw,19px);margin-bottom:1%}
+      .intro{font-size:clamp(6px,1.45vw,9px);line-height:1.3;margin-bottom:1.5%;max-width:95%}
+      .access{width:90%;gap:4px}.access input{height:25px;padding:0 6px;font-size:9px}
+      .access button{height:25px;padding:0 7px;font-size:6px;letter-spacing:.03em}
+      .error{font-size:8px;min-height:9px;margin-top:2px}
+      .envelope-brand{left:41%;top:77%;width:25%;height:16%}
+      .bottomline{padding-top:9px;font-size:7px}
+    }
+    @media(max-width:390px){.top-note{max-width:110px;text-align:right}.intro{max-width:100%}.access{width:94%}}
+  </style>
 </head>
 <body>
-<header class="site-header"><a class="wordmark" href="#" aria-label="Pawprint home">pawprint.</a><nav class="nav" aria-label="Main navigation"><a href="#about">ABOUT</a><a href="#faq">FAQ</a></nav></header>
-<main>
-<section class="envelope-stage" aria-labelledby="page-title">
-<div class="envelope"><div class="envelope-texture"></div>
-<h1 class="headline" id="page-title">Every pawprint<br>tells a story.</h1>
-<p class="subheadline">Discover the little things that make your dog wonderfully unique.</p>
-<div class="paw-divider" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M12.2 17.2c-3.1 0-5-3.2-4.1-6.3.6-2.2 2.3-3.5 4.1-3.2 2 .3 3.1 2.8 2.7 5.4-.3 2.3-1.3 4.1-2.7 4.1Zm15.6 0c-1.4 0-2.4-1.8-2.7-4.1-.4-2.6.7-5.1 2.7-5.4 1.8-.3 3.5 1 4.1 3.2.9 3.1-1 6.3-4.1 6.3ZM6.1 24.2c-2.3-.5-3.2-3.1-2.1-5.3 1-2 3.1-2.8 4.8-1.7 1.6 1 2 3.3 1 5.2-.9 1.6-2.3 2.2-3.7 1.8Zm27.8 0c-1.4.4-2.8-.2-3.7-1.8-1-1.9-.6-4.2 1-5.2 1.7-1.1 3.8-.3 4.8 1.7 1.1 2.2.2 4.8-2.1 5.3ZM20 18.4c-5.4 0-11.4 6.1-11.4 11.3 0 4.2 3.7 5.2 7.2 4.1 2.8-.9 5.6-.9 8.4 0 3.5 1.1 7.2.1 7.2-4.1 0-5.2-6-11.3-11.4-11.3Z"/></svg></div>
-<form class="code-form" aria-label="Access code entry"><label class="code-label" for="access-code">YOUR ACCESS CODE</label><input class="code-input" id="access-code" name="access-code" type="text" placeholder="Enter your code..." autocomplete="one-time-code" spellcheck="false"><button class="submit-button" type="button">UNLOCK YOUR ASSESSMENT <span aria-hidden="true">→</span></button><p class="helper">Purchased on Etsy? Your unique access code is included with your order.</p></form>
-</div>
-<div class="dog-paw" aria-hidden="true"><svg viewBox="0 0 260 300" role="img"><defs><linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d5aa"/><stop offset=".5" stop-color="#c69a68"/><stop offset="1" stop-color="#8c6240"/></linearGradient><filter id="fursoft"><feGaussianBlur stdDeviation=".55"/></filter></defs>
-<path d="M10 300C2 269 11 228 31 197c17-26 40-48 62-49 19-1 32 13 43 28 13-18 29-34 48-32 21 2 34 23 39 47 23 19 38 47 34 78-1 12-5 22-10 31Z" fill="url(#fur)" stroke="#765337" stroke-width="3"/>
-<path d="M28 211c-5-23 5-50 23-66 15-13 32-15 43-5 11 9 11 26 4 43-8 19-24 34-43 40-14 4-24-1-27-12Zm73-48c-1-26 12-52 31-61 15-7 30 0 35 14 5 15-1 35-14 51-13 17-30 26-42 20-7-4-10-13-10-24Zm70-1c5-24 23-44 42-45 16-1 28 12 27 30-1 19-16 39-35 48-14 6-28 2-33-10-3-7-3-15-1-23Z" fill="url(#fur)" stroke="#765337" stroke-width="2.5"/>
-<path d="M18 267c27-24 55-36 83-31 20 4 34 18 52 17 24-1 42-17 69-13 20 3 31 19 25 39-6 19-27 34-53 39H43c-21-12-32-32-25-51Z" fill="url(#fur)" stroke="#765337" stroke-width="3"/>
-<g fill="none" stroke="#f6e2c4" stroke-width="5" opacity=".48" filter="url(#fursoft)"><path d="M38 221c10-24 25-41 42-49M119 178c7-20 18-34 31-41M183 184c9-15 20-25 32-28M43 279c29-19 57-25 84-17"/></g>
-<g fill="#765238" opacity=".9"><ellipse cx="82" cy="169" rx="5" ry="7"/><ellipse cx="147" cy="139" rx="5" ry="7"/><ellipse cx="220" cy="154" rx="5" ry="7"/></g>
-<g fill="#513a2a"><path d="M105 281c10-9 24-12 36-8 8 3 13 10 11 17-2 8-12 12-25 12-13 0-24-4-26-11-1-4 1-7 4-10Z"/></g></svg></div>
-</section>
-<footer class="site-footer" id="about"><div class="footer-brand">pawprint.</div><div class="footer-tagline">A LITTLE DISCOVERY, A LOT OF WAGGING.</div><p class="prototype-note" id="faq">Page A · Etsy purchase access · Visual prototype only</p></footer>
-</main>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Pawprint Personality home">pawprint<span>.</span></a>
+      <div class="top-note">A DOG PERSONALITY DISCOVERY</div>
+    </header>
+    <section class="scene" id="envelopeScene" aria-label="A kraft envelope with a dog's paw resting on it">
+      <div class="letter">
+        <div class="eyebrow">A little note for you & your dog</div>
+        <h1>Every pawprint tells a story.</h1>
+        <p class="intro">Discover the little habits, hidden quirks and unique traits that make your dog wonderfully them.</p>
+        <form class="access" id="accessForm">
+          <input id="accessCode" name="accessCode" autocomplete="off" autocapitalize="characters" placeholder="YOUR ACCESS CODE" aria-label="Your access code" required>
+          <button type="submit">UNLOCK&nbsp; →</button>
+        </form>
+        <div class="error" id="message" role="status" aria-live="polite">Your Etsy purchase includes a unique access code.</div>
+      </div>
+      <div class="envelope-brand"><strong>pawprint.</strong><small>Every pawprint<br>tells a story</small></div>
+    </section>
+    <footer class="bottomline"><span>PERSONALITY, SEALED WITH LOVE</span><span>Purchased on Etsy? Your code is in your order.</span></footer>
+  </main>
+  <script>
+    // Load the cropped photographic reference from the repository as the page's real background.
+    fetch('./assets/pawprint-envelope-photo.b64')
+      .then(r => { if (!r.ok) throw new Error('Image asset unavailable'); return r.text(); })
+      .then(raw => {
+        const encoded = raw.trim();
+        const padded = encoded + '='.repeat((4 - encoded.length % 4) % 4);
+        document.getElementById('envelopeScene').style.backgroundImage =
+          'url("data:image/jpeg;base64,' + padded + '")';
+      })
+      .catch(() => {
+        document.getElementById('message').textContent = 'Please refresh the page to load the stationery artwork.';
+      });
+
+    document.getElementById('accessForm').addEventListener('submit', event => {
+      event.preventDefault();
+      // Backend validation will be connected in the access-code implementation phase.
+      document.getElementById('message').textContent =
+        'Access-code verification will be connected to the secure server next.';
+    });
+  </script>
 </body>
 </html>
