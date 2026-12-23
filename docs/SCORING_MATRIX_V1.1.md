@@ -46,11 +46,11 @@ Rules:
 
 Primary question weights are 1.0. Cross-dimension auxiliary weights are 0.25. Each question contributes at most once to any one dimension.
 
-Let (v_i) be the direction-adjusted score for a question, and (w_i) its weight in the dimension being calculated.
+Let \\(v_i\\) be the direction-adjusted score for a question, and \\(w_i\\) its weight in the dimension being calculated.
 
-[
+\\[
 Score_d = \frac{\sum_{i \in Valid(d)} w_i v_i}{\sum_{i \in Valid(d)} w_i}
-]
+\\]
 
 Only valid observations enter the numerator and denominator.
 
@@ -107,13 +107,13 @@ Cross-features are not added again to the six dimension scores. They provide a s
 
 ### 5.1 Six-dimension similarity
 
-Let the dog's six-dimension vector be (D), and a persona's reference vector be (T). Both are centred around 50:
+Let the dog's six-dimension vector be \\(D\\), and a persona's reference vector be \\(T\\). Both are centred around 50:
 
-[
+\\[
 D' = D - 50, \qquad T' = T - 50
 ]
 
-[
+\\[
 S_D = 50(1 + Cosine(D', T'))
 ]
 
@@ -123,9 +123,9 @@ The resulting similarity is on a 0–100 scale. If either vector has zero magnit
 
 For the set of valid cross-features shared by the dog and a persona:
 
-[
+\\[
 S_X = 100 - \frac{\sum |X_i - T_i|}{2n}
-]
+\\]
 
 where (n) is the number of valid cross-features. If no cross-features are valid, (S_X) is unavailable.
 
@@ -133,9 +133,9 @@ where (n) is the number of valid cross-features. If no cross-features are valid,
 
 When at least 6 of the 10 cross-features are valid:
 
-[
+\\[
 Match = 0.70S_D + 0.30S_X
-]
+\\]
 
 When fewer than 6 cross-features are valid, use (S_D) only. Do not renormalize a partial cross-feature score into the 30% share.
 
@@ -145,9 +145,9 @@ The match value is a relative similarity score, not a probability, percentile, o
 
 Primary coverage is calculated from applicable primary questions only:
 
-[
+\\[
 Coverage = \frac{\text{valid applicable primary answers}}{\text{applicable primary questions}} \times 100\%
-]
+\\]
 
 - ≥80%: dimension-level interpretation may be shown normally.
 - 50–79%: show results with a clear limited-information note.
