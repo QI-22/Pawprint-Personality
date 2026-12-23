@@ -19,7 +19,7 @@ The product turns an owner's observations of their dog's everyday behaviour into
 
 The code is the purchase entitlement, not a post-assessment paywall. Invalid codes must not consume an entitlement or force the customer to repeat an assessment. Validation must be performed server-side.
 
-The approved Page A visual prototype uses the **HeadTilt** wordmark and a warm, tactile envelope/stationery direction. This naming decision is scoped to Page A; it does not by itself rename the repository or all product materials. See [Access-Code Homepage Design](ACCESS_CODE_HOMEPAGE_DESIGN.md) and [HTML prototype](../design/access-code-homepage.html).
+The approved Page A visual prototype uses the **Pawprint Personality** wordmark and a warm, tactile envelope/stationery direction. The final report will use a matching kraft-folder dog-profile archive. See [Access-Code Homepage Design](ACCESS_CODE_HOMEPAGE_DESIGN.md) and [HTML prototype](../design/access-code-homepage.html).
 
 ## 3. Current product specification
 
@@ -75,7 +75,7 @@ The report is expected to contain:
 - Practical suggestions for daily interaction and enrichment.
 - A visually consistent personality card for download or sharing.
 
-The approved visual direction is a tactile dog-personality archive: a kraft folder / paper-file presentation with a distinctive dog illustration, concise visual trait markers, six-dimension graphics, a secondary archetype card, behaviour cards, and illustrated daily-life suggestions. The report should be image-led rather than a long text document. The exact report-page layout will be specified separately.
+The approved report visual direction is a tactile dog-personality archive: a kraft folder / paper-file presentation with a distinctive dog illustration, concise visual trait markers, six-dimension graphics, a secondary archetype card, behaviour cards, and illustrated daily-life suggestions. The report should be image-led rather than a long text document. The exact report-page layout will be specified separately.
 
 The wording must avoid diagnosing separation anxiety, aggression, or other clinical conditions from this questionnaire.
 
