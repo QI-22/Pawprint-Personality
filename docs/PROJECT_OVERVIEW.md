@@ -10,12 +10,16 @@ The product turns an owner's observations of their dog's everyday behaviour into
 
 1. Discover and purchase the assessment listing on Etsy.
 2. Receive a unique access code from the seller.
-3. Visit the Pawprint Personality website.
-4. Enter the dog's name and complete the questionnaire.
-5. Enter the purchase code when prompted to unlock the paid result.
-6. View the full report and save or download a shareable personality card.
+3. Visit the assessment website and enter the code before starting the questionnaire.
+4. The server validates the code and creates or restores the assessment record.
+5. Enter the dog's profile details and complete the questionnaire.
+6. Save progress automatically so the customer can leave and resume later.
+7. After the final answer, display the full report directly. No additional payment or second code entry is required.
+8. View, revisit, and save or download a shareable personality card.
 
-The exact point at which the code is entered (before starting or after answering) remains a product decision to validate. The initial implementation should avoid making customers answer the questionnaire twice if they enter an invalid code.
+The code is the purchase entitlement, not a post-assessment paywall. Invalid codes must not consume an entitlement or force the customer to repeat an assessment. Validation must be performed server-side.
+
+The approved Page A visual prototype uses the **HeadTilt** wordmark and a warm, tactile envelope/stationery direction. This naming decision is scoped to Page A; it does not by itself rename the repository or all product materials. See [Access-Code Homepage Design](ACCESS_CODE_HOMEPAGE_DESIGN.md) and [HTML prototype](../design/access-code-homepage.html).
 
 ## 3. Current product specification
 
@@ -44,8 +48,9 @@ V1.4 remains in the repository as a historical baseline and is not the active qu
 - Dog-only assessment.
 - Responsive, mobile-first questionnaire.
 - Clear progress and answer selection.
-- Server-side access-code validation.
-- Full personality report after successful redemption.
+- Server-side access-code validation before the questionnaire.
+- Assessment record restoration and saved progress.
+- Full personality report immediately after successful completion.
 - Six-dimension score display.
 - Main and secondary personality archetypes.
 - Behavioural interpretation and practical owner-facing suggestions.
@@ -70,7 +75,7 @@ The report is expected to contain:
 - Practical suggestions for daily interaction and enrichment.
 - A visually consistent personality card for download or sharing.
 
-The exact visual hierarchy and treatment of match scores, score gaps, dimension bars/radar charts, and secondary archetypes are not yet finalized. This is the next product-design discussion.
+The approved visual direction is a tactile dog-personality archive: a kraft folder / paper-file presentation with a distinctive dog illustration, concise visual trait markers, six-dimension graphics, a secondary archetype card, behaviour cards, and illustrated daily-life suggestions. The report should be image-led rather than a long text document. The exact report-page layout will be specified separately.
 
 The wording must avoid diagnosing separation anxiety, aggression, or other clinical conditions from this questionnaire.
 
@@ -85,8 +90,7 @@ The wording must avoid diagnosing separation anxiety, aggression, or other clini
 
 ## 7. Open decisions
 
-- Whether a code is single-use per assessment attempt or can restore access to an existing result.
 - Whether customers can revisit a report using a private result link.
 - Whether the report is generated and stored at submission time or recalculated on demand.
-- Final visual system for dimension scores, top/secondary matches, score-gap wording, and downloadable card.
-- Final brand identity and report-card format.
+- Exact final layout and responsive behaviour of the multi-page personality archive.
+- The wider product-wide brand naming decision beyond the approved HeadTilt Page A wordmark.
