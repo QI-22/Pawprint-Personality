@@ -43,7 +43,7 @@ body{font-family:Georgia,"Times New Roman",serif}
   display:flex;align-items:center;justify-content:center;
 }
 .envelope{
-  position:absolute;left:8%;right:8%;top:13%;height:66%;min-height:490px;overflow:hidden;
+  position:absolute;left:8%;right:8%;top:13%;height:62%;min-height:500px;overflow:hidden;
   border:1px solid #2b190f;isolation:isolate;
   background:
     repeating-linear-gradient(92deg,#ffffff08 0 1px,transparent 1px 4px),
@@ -123,7 +123,7 @@ body{font-family:Georgia,"Times New Roman",serif}
 @media(max-width:700px){
   .site-header{height:60px;padding:0 18px}.header-links{gap:14px;font-size:11px}
   .page{min-height:calc(100svh - 60px)}
-  .scene{min-height:680px}
+  .scene{height:680px;flex:0 0 auto}
   .envelope{left:4%;right:4%;top:15%;height:64%;min-height:450px}
   .envelope-copy{top:12%;left:6%;right:6%}
   .headline{font-size:clamp(31px,7.5vw,48px)}
@@ -136,7 +136,7 @@ body{font-family:Georgia,"Times New Roman",serif}
 }
 @media(max-width:420px){
   .brand{font-size:22px}.brand-mark{width:24px;height:24px}.header-links a:first-child{display:none}
-  .scene{min-height:640px}
+  .scene{height:640px;flex:0 0 auto}
   .envelope{left:3%;right:3%;top:14%;height:65%;min-height:430px}
   .envelope-copy{top:13%}
   .headline{font-size:clamp(29px,8vw,36px)}
