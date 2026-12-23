@@ -216,7 +216,7 @@ const form = document.getElementById("accessForm");
 const message = document.getElementById("message");
 const codeInput = document.getElementById("accessCode");
 codeInput.addEventListener("input", () => {
-  codeInput.value = codeInput.value.toUpperCase().replace(/\\s+/g, "");
+  codeInput.value = codeInput.value.toUpperCase().replace(/\s+/g, "");
 });
 form.addEventListener("submit", (event) => {
   event.preventDefault();
