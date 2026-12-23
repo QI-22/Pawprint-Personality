@@ -1,39 +1,33 @@
-# Pawprint Personality — Page A: Access-Code Entry
+# Page A — Access Code Entry (Reference-Matched Version)
 
-## Visual reference and composition
-This page follows the approved Pawprint mockup: a warm cream stationery-style header above a deep chocolate textile-like stage, with a large kraft-brown envelope centered in the composition and a golden dog's paw overlapping its lower-left edge. The envelope has a prominent folded triangular flap, tactile paper grain, subtle edge highlights and a soft cast shadow. The page should feel like a photographed, handcrafted stationery scene rather than a generic dark login screen.
+## Visual source
+This page uses a crop of the user's uploaded BONDIR stationery reference (the lower envelope-and-paw composition) as its actual photographic background, rather than recreating the envelope with CSS gradients or geometric shapes.
 
-## Approved copy
-- Wordmark: **pawprint.**
-- Campaign headline: **Every pawprint tells a story.**
-- Supporting line: **Discover the little things that make your dog wonderfully unique.**
-- Field label: **YOUR ACCESS CODE**
-- Placeholder: **Enter your code...**
-- Button: **UNLOCK YOUR ASSESSMENT →**
-- Helper: **Purchased on Etsy? Your unique access code is included with your order.**
-- Footer: **A LITTLE DISCOVERY, A LOT OF WAGGING.**
+Asset: `assets/pawprint-envelope-photo.b64`  
+Source crop: lower panel of the supplied 800 × 1000 reference image, resized to 640 × 376 and JPEG-compressed for web delivery. The photo is loaded by the page and displayed behind live HTML text and form controls.
 
-## Layout
-1. Warm cream header strip with Pawprint wordmark and minimal About / FAQ links.
-2. Deep chocolate-brown, subtly textured backdrop.
-3. Large centered kraft-paper envelope with a folded triangular flap and tactile grain.
-4. Campaign headline and short supporting copy printed on the envelope.
-5. Cream access-code panel and muted terracotta action button.
-6. Golden dog paw overlapping the lower-left edge of the envelope.
-7. Small brand footer.
+## Composition
+- Dark chocolate textile background surrounding the photographic panel.
+- Original kraft envelope, folded paper, textile grain, natural shadows and dog's paw are retained from the reference image.
+- A parchment-coloured HTML panel covers the original printed message area on the insert and carries the Pawprint campaign copy.
+- A small dark kraft label covers the original envelope wordmark and carries the Pawprint brand.
+- Responsive sizing preserves the source image's 640:376 aspect ratio.
 
-## Responsive behaviour
-Single-file HTML/CSS, no build step or external frontend dependency. The layout adapts to narrow mobile screens while preserving the envelope-and-paw composition. Root `index.html` mirrors this prototype for GitHub Pages.
+## Page copy
+- Campaign line: **Every pawprint tells a story.**
+- Supporting line: **Discover the little habits, hidden quirks and unique traits that make your dog wonderfully them.**
+- Field label / placeholder: **YOUR ACCESS CODE**
+- Action: **UNLOCK →**
+- Helper: **Your Etsy purchase includes a unique access code.**
+- Footer: **PERSONALITY, SEALED WITH LOVE**
 
-## Customer journey and implementation rules
-1. Customer purchases the assessment on Etsy and receives a unique code.
-2. Customer enters the code here before starting the assessment.
-3. The server validates the code; valid codes create or restore one assessment record.
-4. The customer completes the full questionnaire and sees the full report directly, with no second payment or second unlock.
-5. Save progress and allow the customer to resume. A redeemed code must restore its existing assessment/report rather than create another entitlement.
+## Customer flow
+Etsy purchase → receive unique code → enter code here → server validates code → start full questionnaire → complete report is shown without another payment or unlock.
 
-## Security
-Code validation must be server-side. Never hardcode valid codes in frontend source. Invalid codes must show a clear error. The current button is a visual prototype and is not connected to a validator.
+## Implementation status
+This is a static visual prototype. The input is live and responsive, but the submit handler is a placeholder; secure server-side code validation, entitlement creation, progress recovery and report restoration are not connected yet. Never hardcode redeemable codes in frontend source.
 
-## Related report direction
-The final dog profile will use a matching kraft-folder / clipped-paper archive. That folder format belongs to the final personality report, not the access-code page.
+## Files
+- `index.html`: GitHub Pages entry point.
+- `design/access-code-homepage.html`: same standalone prototype.
+- `assets/pawprint-envelope-photo.b64`: cropped photographic reference asset encoded as base64 text for static hosting.
