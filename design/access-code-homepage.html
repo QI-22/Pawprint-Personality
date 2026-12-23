@@ -7,7 +7,8 @@
 <title>Pawprint Personality — Your dog's story starts here</title>
 <meta name="description" content="Enter the access code from your Etsy purchase to discover your dog's personality.">
 <style>
-/* Layout only: all photographic texture, envelope, fabric and paw details come from the image asset. */
+/* CSS is limited to layout, responsive positioning and accessible controls.
+   The envelope, woven fabric and puppy paw are supplied by the photographic asset. */
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#2b190f;color:#382719}
 body{font-family:Georgia,"Times New Roman",serif}
@@ -31,93 +32,76 @@ h1{max-width:560px;margin:0;font-size:clamp(21px,3.4vw,43px);line-height:1.05;fo
 .access-form button{height:clamp(36px,4.2vw,50px);border:1px solid #6e3c27;border-radius:5px;background:#a65331;color:#fff0dc;font:700 clamp(8px,.95vw,11px) Arial,sans-serif;letter-spacing:.1em;cursor:pointer}
 .access-form button:hover{background:#b56540}
 .helper{min-height:18px;margin:8px 0 0;font:clamp(8px,.9vw,10px)/1.4 Arial,sans-serif;color:#f0d8b6}
-.brand-stamp{position:absolute;left:46%;top:82%;width:23%;height:13%;display:flex;align-items:center;justify-content:center;color:#f0dfc5;text-align:center;pointer-events:none}
-.brand-stamp img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
-.brand-stamp span{position:relative;font-size:clamp(13px,2vw,23px);letter-spacing:-.04em}
 .page-footer{padding:15px 24px 18px;display:flex;justify-content:space-between;gap:12px;color:#d6bd9c;font:9px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
 .page-footer span:last-child{text-align:right;letter-spacing:.02em;text-transform:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:640px){
-  .site-header{height:58px;padding:0 17px}.brand{font-size:24px}.brand-mark{font-size:20px}.header-note{font-size:8px}
-  .scene{aspect-ratio:auto;height:min(126vw,560px)}
-  .scene-photo{object-position:37% center}
-  .letter-card{left:10%;top:5%;width:80%;height:43%;padding:18px 18px 14px}
-  .letter-kicker{font-size:9px;margin-bottom:8px}
-  h1{font-size:clamp(23px,6.5vw,31px)}
-  .intro{font-size:11px;margin-top:8px}
-  .access-area{left:42%;top:53%;width:49%}
-  .code-label{font-size:9px}
-  .access-form{gap:8px}
-  .access-form input,.access-form button{height:42px;font-size:10px}
-  .helper{font-size:9px}
-  .brand-stamp{left:45%;top:82%;width:26%;height:12%}
-  .brand-stamp span{font-size:16px}
-  .page-footer{padding:12px 15px 16px;font-size:7px}
+ .site-header{height:58px;padding:0 17px}.brand{font-size:24px}.brand-mark{font-size:20px}.header-note{font-size:8px}
+ .scene{aspect-ratio:auto;height:min(126vw,560px)}
+ .scene-photo{object-position:37% center}
+ .letter-card{left:10%;top:5%;width:80%;height:43%;padding:18px 18px 14px}
+ .letter-kicker{font-size:9px;margin-bottom:8px}
+ h1{font-size:clamp(23px,6.5vw,31px)}
+ .intro{font-size:11px;margin-top:8px}
+ .access-area{left:42%;top:53%;width:49%}
+ .code-label{font-size:9px}
+ .access-form{gap:8px}
+ .access-form input,.access-form button{height:42px;font-size:10px}
+ .helper{font-size:9px}
+ .page-footer{padding:12px 15px 16px;font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="./" aria-label="Pawprint Personality home"><span class="brand-mark" aria-hidden="true">✿</span>pawprint.</a>
-  <span class="header-note">A dog's personality archive</span>
+ <a class="brand" href="./" aria-label="Pawprint Personality home"><span class="brand-mark" aria-hidden="true">✿</span>pawprint.</a>
+ <span class="header-note">A dog's personality archive</span>
 </header>
 <main>
-  <section class="scene" aria-label="Pawprint access-code envelope">
-    <img class="scene-photo" id="envelopeScene" alt="A puppy paw resting on a warm brown paper envelope">
-    <section class="letter-card" aria-labelledby="pageTitle">
-      <p class="letter-kicker">A little discovery, a lot of wagging</p>
-      <h1 id="pageTitle">Every pawprint<br>tells a story.</h1>
-      <p class="intro">Discover the little things that make your dog wonderfully unique.</p>
-    </section>
-    <section class="access-area" aria-label="Unlock your assessment">
-      <p class="code-label">YOUR ACCESS CODE</p>
-      <form class="access-form" id="accessForm">
-        <label class="sr-only" for="accessCode">Your access code</label>
-        <input id="accessCode" name="accessCode" type="text" placeholder="Enter your code..." autocomplete="off" autocapitalize="characters" spellcheck="false" required>
-        <button type="submit">UNLOCK YOUR ASSESSMENT&nbsp; →</button>
-      </form>
-      <p class="helper" id="message" role="status" aria-live="polite">Your unique code is included with your Etsy purchase.</p>
-    </section>
-    <div class="brand-stamp" aria-hidden="true">
-      <img id="stampTexture" alt="">
-      <span>pawprint.</span>
-    </div>
+ <section class="scene" aria-label="Pawprint access-code envelope">
+  <img class="scene-photo" id="envelopeScene" alt="A puppy paw resting on a warm brown paper envelope">
+  <section class="letter-card" aria-labelledby="pageTitle">
+   <p class="letter-kicker">A little discovery, a lot of wagging</p>
+   <h1 id="pageTitle">Every pawprint<br>tells a story.</h1>
+   <p class="intro">Discover the little things that make your dog wonderfully unique.</p>
   </section>
-  <footer class="page-footer">
-    <span>PERSONALITY, SEALED WITH LOVE</span>
-    <span>Purchased on Etsy? Your code is included with your order.</span>
-  </footer>
+  <section class="access-area" aria-label="Unlock your assessment">
+   <p class="code-label">YOUR ACCESS CODE</p>
+   <form class="access-form" id="accessForm">
+    <label class="sr-only" for="accessCode">Your access code</label>
+    <input id="accessCode" name="accessCode" type="text" placeholder="Enter your code..." autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+    <button type="submit">UNLOCK YOUR ASSESSMENT&nbsp; →</button>
+   </form>
+   <p class="helper" id="message" role="status" aria-live="polite">Your unique code is included with your Etsy purchase.</p>
+  </section>
+ </section>
+ <footer class="page-footer">
+  <span>PAWPRINT PERSONALITY</span>
+  <span>Purchased on Etsy? Your code is included with your order.</span>
+ </footer>
 </main>
 <script>
-/* The photographic scene is stored as an editable base64 asset in /assets.
-   Replace that asset to change the photo without rewriting the page. */
-async function loadPhotoAsset(path, target, mimeType) {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error("Could not load visual asset: " + path);
-  const encoded = (await response.text()).replace(/\s+/g, "");
-  target.src = "data:" + mimeType + ";base64," + encoded;
+/* The envelope photograph is a separate base64 JPEG asset in /assets.
+   The HTML copy and form controls remain fully editable. */
+const assetPath = location.pathname.endsWith("/design/access-code-homepage.html")
+ ? "../assets/pawprint-envelope-photo.b64"
+ : "assets/pawprint-envelope-photo.b64";
+async function loadEnvelopePhoto(){
+ const response=await fetch(assetPath);
+ if(!response.ok) throw new Error("Envelope photo asset could not be loaded.");
+ const encoded=(await response.text()).replace(/\s+/g,"");
+ document.getElementById("envelopeScene").src="data:image/jpeg;base64,"+encoded;
 }
-const scene = document.getElementById("envelopeScene");
-const stamp = document.getElementById("stampTexture");
-loadPhotoAsset("assets/pawprint-envelope-photo.b64", scene, "image/jpeg").catch(() => {
-  document.getElementById("message").textContent = "The envelope photo could not be loaded. Please refresh the page.";
-});
-loadPhotoAsset("assets/pawprint-envelope-photo.b64", stamp, "image/jpeg").catch(() => {});
-const form = document.getElementById("accessForm");
-const message = document.getElementById("message");
-const codeInput = document.getElementById("accessCode");
-codeInput.addEventListener("input", () => {
-  codeInput.value = codeInput.value.toUpperCase().replace(/\s+/g, "");
-});
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  if (!codeInput.value.trim()) {
-    message.textContent = "Please enter the access code from your Etsy purchase.";
-    codeInput.focus();
-    return;
-  }
-  message.textContent = "Preview only — secure server-side code verification is not connected yet.";
+const message=document.getElementById("message");
+loadEnvelopePhoto().catch(()=>{message.textContent="The envelope photo could not be loaded. Please refresh the page.";});
+const form=document.getElementById("accessForm");
+const codeInput=document.getElementById("accessCode");
+codeInput.addEventListener("input",()=>{codeInput.value=codeInput.value.toUpperCase().replace(/\s+/g,"");});
+form.addEventListener("submit",(event)=>{
+ event.preventDefault();
+ if(!codeInput.value.trim()){message.textContent="Please enter the access code from your Etsy purchase.";codeInput.focus();return;}
+ message.textContent="Preview only — secure server-side code verification is not connected yet.";
 });
 </script>
 </body>
