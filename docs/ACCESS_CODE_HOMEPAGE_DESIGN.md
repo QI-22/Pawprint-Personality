@@ -1,16 +1,24 @@
-# Page A — Access Code Entry (High-Resolution Reference Version)
+# Page A — Editable HTML / SVG version
 
-## Visual source
-The page uses a high-resolution crop of the left-hand Page A from the original 1536 × 1024 Pawprint two-page mockup. The crop is 717 × 883 px and preserves the full envelope composition, including the dog's paw, fur detail, envelope folds, fabric grain, and original typography.
+## Implementation
+Page A is now built from editable HTML, CSS and inline SVG. It does not use a screenshot, flattened background image, raster page mockup, or external image asset.
 
-The crop is encoded as a quality-92 WebP image embedded directly in the HTML. It is no longer resized from the previous 420 × 518 px low-resolution asset.
+## Editable elements
+- Kraft envelope: CSS layers and independent flap elements.
+- Insert letter: HTML container, border and paper gradients.
+- Paper / fabric appearance: CSS gradients, repeating texture and a small SVG turbulence filter.
+- Binder clip: inline vector SVG.
+- Puppy paw: separate inline vector SVG with editable paths, gradients, nails, highlights and fur strokes.
+- Campaign headline, description, access-code field, button and helper text: native HTML elements.
 
-## Composition and interaction
-- The complete image is the page background and retains its original composition.
-- The access-code field and unlock button are transparent, live HTML controls positioned over the original artwork.
-- The background keeps its 717:883 aspect ratio and scales proportionally on smaller screens.
-- The form currently has a placeholder submit handler; secure server-side access-code validation is not yet connected.
+## Visual direction
+Warm vintage stationery, walnut-brown envelope, parchment paper, muted brass details and a golden puppy paw. The page retains the original concept while using scalable vector artwork and editable layout elements.
 
-## Files
-- `index.html`: GitHub Pages entry point.
-- `design/access-code-homepage.html`: standalone copy of the same prototype.
+## Responsive behaviour
+The scene scales proportionally and the form remains a real keyboard-accessible HTML form on desktop and mobile.
+
+## Customer flow
+Etsy purchase → receive code → enter code on Page A → secure server-side validation → start the full assessment → reveal the complete report without a second payment.
+
+## Integration status
+The current submit handler is a visual prototype placeholder. Connect it to the secure server-side entitlement validation endpoint before production. Do not put valid access codes in frontend JavaScript.
