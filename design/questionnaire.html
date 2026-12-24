@@ -83,11 +83,10 @@ h1{margin:0 auto;text-align:center;font-size:clamp(25px,3.5vw,33px);font-weight:
  .nav-btn{min-width:112px;padding:0 13px}
 }
 
-#completeScreen{position:fixed;inset:0;z-index:20;background:#24150e url("../background3.jpeg") center center/cover no-repeat;overflow:hidden}
+#completeScreen{position:fixed;inset:0;z-index:20;background-color:#24150e;background-image:url("../background3.jpeg?v=2");background-position:center center;background-size:cover;background-repeat:no-repeat;overflow:hidden}
 .envelope-scene{position:relative;width:100%;height:100%;min-height:100vh}
 .letter-address{position:absolute;top:33%;left:50%;transform:translate(-50%,-50%);width:min(48%,520px);text-align:left;padding-left:2%;font:italic clamp(19px,2.5vw,30px) Georgia,serif;color:#5b3923;letter-spacing:.01em}
 .letter-address span{font-style:normal}
-.letter-message{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);width:min(42%,470px);margin:0;text-align:center;font:italic clamp(12px,1.35vw,16px)/1.5 Georgia,serif;color:#77583d;opacity:0;transition:opacity .5s ease}
 .paw-open-button{position:absolute;top:70%;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border:1px solid rgba(241,223,198,.85);border-radius:50%;background:rgba(43,25,15,.84);color:#f1dfc6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.25);transition:transform .2s ease,background .2s ease}
 .paw-open-button svg{width:34px;height:34px;fill:currentColor}
 .paw-open-button span{font:700 8px Arial,sans-serif;letter-spacing:.16em}
@@ -95,20 +94,19 @@ h1{margin:0 auto;text-align:center;font-size:clamp(25px,3.5vw,33px);font-weight:
 .paw-open-button:focus-visible,.review-link:focus-visible{outline:2px solid #f1dfc6;outline-offset:4px}
 .review-link{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);border:0;background:transparent;color:#f1dfc6;text-decoration:underline;text-underline-offset:4px;font:9px Arial,sans-serif;letter-spacing:.14em;cursor:pointer;opacity:.8}
 .envelope-note{position:absolute;bottom:9px;left:0;width:100%;margin:0;text-align:center;color:#e8d2b4;font:8px Arial,sans-serif;letter-spacing:.16em;opacity:.8}
-#completeScreen.opened .letter-message{opacity:1}
 #completeScreen.opened .paw-open-button{background:#a65331}
 #completeScreen.opened .paw-open-button span{font-size:0}
 #completeScreen.opened .paw-open-button span:after{content:"OPENED";font-size:8px}
 #completeScreen.opened .letter-address{font-size:clamp(18px,2.3vw,27px)}
 @media(max-width:600px){
- #completeScreen{background-size:auto 82%;background-position:center center;background-color:#24150e}
+ #completeScreen{background-size:cover;background-position:center center}
  .letter-address{top:37%;width:72%;padding-left:1%;font-size:20px}
- .letter-message{top:45%;width:65%;font-size:13px}
+ 
  .paw-open-button{top:68%;width:68px;height:68px}
  .paw-open-button svg{width:30px;height:30px}
  .review-link{bottom:28px}
 }
-@media(prefers-reduced-motion:reduce){.letter-message,.paw-open-button{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.paw-open-button{transition:none!important}}
 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 </style>
@@ -162,7 +160,6 @@ h1{margin:0 auto;text-align:center;font-size:clamp(25px,3.5vw,33px);font-weight:
   <div id="completeScreen" class="hidden">
     <section class="envelope-scene" aria-label="A letter for your dog">
       <div class="letter-address" id="letterAddress">To: <span id="recipientName">your dog</span></div>
-      <p class="letter-message" id="letterMessage">A little story, written just for them.</p>
       <button class="paw-open-button" id="openStoryButton" type="button" aria-label="Open your dog's letter">
         <svg viewBox="0 0 100 100" aria-hidden="true">
           <ellipse cx="50" cy="66" rx="25" ry="19"/>
@@ -272,7 +269,6 @@ const savedProfile=(()=>{try{return JSON.parse(sessionStorage.getItem(profileKey
 document.getElementById("recipientName").textContent=savedProfile.dogName||"your dog";
 document.getElementById("openStoryButton").addEventListener("click",()=>{
   completeScreen.classList.add("opened");
-  document.getElementById("letterMessage").textContent="Their answers have been gathered. Their personality story is the next chapter.";
   document.getElementById("envelopeNote").textContent="LETTER OPENED · HEADTILT";
 });
 document.getElementById("reviewButton").addEventListener("click",()=>{index=0;completeScreen.classList.remove("opened");completeScreen.classList.add("hidden");questionScreen.classList.remove("hidden");renderQuestion();});
