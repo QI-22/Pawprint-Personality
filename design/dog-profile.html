@@ -178,7 +178,20 @@ function calculate(data){
  const ranked=dRank.map(r=>{if(n>=6){let err=0;xs.forEach((v,j)=>{if(v!==null)err+=Math.abs(v-xVectors[r.i][j])});r.score=.7*r.score+.3*(100-err/(2*n));}return r}).sort((a,b)=>b.score-a.score);
  return {insufficient:false,scores,coverage,ranked,validX:n,xs};
 }
-const data=read("headtiltQuestionnairePreview"),dog=read("headtiltDogProfile");
+function makeDemoAssessment(){
+ const answers={};
+ for(let i=1;i<=20;i++){
+  const id="Q"+String(i).padStart(2,"0");
+  const answer=["A","B","C","D"][Math.floor(Math.random()*4)];
+  answers[id]={answer,score:null,status:"valid"};
+ }
+ return {training:"some",answers,questionnaireVersion:"DEMO",savedAt:new Date().toISOString()};
+}
+const savedAssessment=read("headtiltQuestionnairePreview");
+const isDemo=!savedAssessment||!savedAssessment.answers;
+const data=isDemo?makeDemoAssessment():savedAssessment;
+const savedDog=read("headtiltDogProfile");
+const dog=savedDog||{dogName:"Milo · Demo"};
 if(!data||!data.answers){document.getElementById("main").innerHTML='<div class="error"><p class="eyebrow">ASSESSMENT NOT FOUND</p><h2 style="font-weight:400">Your answers are not available in this browser session.</h2><p>Please return to the questionnaire and complete it in the same browser window.</p><a class="action" href="questionnaire.html">BACK TO QUESTIONNAIRE</a></div>';}
 else{
  const result=calculate(data);
@@ -188,7 +201,7 @@ else{
  document.getElementById("intro").textContent=(dog?.dogName?dog.dogName+"’s":"Your dog’s")+" everyday observations have come together into a little personality portrait.";
  document.getElementById("dogTitle").textContent=dog?.dogName||"Your Dog";
  document.getElementById("recordNo").textContent="HT-"+(dog?.dogName?(dog.dogName.trim().replace(/[^a-z0-9]/gi,"").slice(0,3).toUpperCase()||"001"):"001");
- document.getElementById("assessmentDate").textContent="ASSESSMENT · "+(new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"})).toUpperCase();
+ document.getElementById("assessmentDate").textContent=(isDemo?"DEMO · RANDOM SAMPLE · ":"ASSESSMENT · ")+(new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"})).toUpperCase();
 
  document.getElementById("personaName").textContent=p.en;document.getElementById("personaCn").textContent=p.cn+" · "+p.id;
  document.getElementById("personaSummary").textContent=p.desc;document.getElementById("secondName").textContent=s.en+" · "+s.cn;document.getElementById("matchScore").textContent="PRIMARY MATCH · "+Math.round(first.score)+"/100   |   SECOND MATCH · "+Math.round(second.score)+"/100";
