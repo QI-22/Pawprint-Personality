@@ -131,7 +131,7 @@ function calculate(data){
  return {insufficient:false,scores,coverage,ranked,validX:n};
 }
 const data=read("headtiltQuestionnairePreview"),dog=read("headtiltDogProfile");
-if(!data||!data.answers){document.getElementById("main").innerHTML='<div class="error"><p class="eyebrow">ASSESSMENT NOT FOUND</p><h2 style="font-weight:400">Your answers aren't available in this browser session.</h2><p>Please return to the questionnaire and complete it in the same browser window.</p><a class="action" href="questionnaire.html">BACK TO QUESTIONNAIRE</a></div>';}
+if(!data||!data.answers){document.getElementById("main").innerHTML='<div class="error"><p class="eyebrow">ASSESSMENT NOT FOUND</p><h2 style="font-weight:400">Your answers are not available in this browser session.</h2><p>Please return to the questionnaire and complete it in the same browser window.</p><a class="action" href="questionnaire.html">BACK TO QUESTIONNAIRE</a></div>';}
 else{
  const result=calculate(data);
  if(result.insufficient){document.getElementById("main").innerHTML='<div class="error"><p class="eyebrow">A LITTLE MORE TO DISCOVER</p><h2 style="font-weight:400">We need a few more observed answers.</h2><p>There is not enough information to form a useful personality match yet. You can revisit the questionnaire and complete more observations.</p><a class="action" href="questionnaire.html">REVIEW ANSWERS</a></div>';}
