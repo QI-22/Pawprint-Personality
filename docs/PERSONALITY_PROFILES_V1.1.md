@@ -26,39 +26,63 @@ Vector order: **SOC, COL, ENE, ALS, PRO, ADA**. Values range from 0 to 100 and a
 ## 2. Archetype descriptions
 
 ### 01 — 暖场小队长 | The Warm Host
+
+**Keywords / 关键词：** Welcoming · Sociable · Upbeat / 亲和 · 善社交 · 活力
 Open and enthusiastic around familiar people, unfamiliar people, and other dogs. Often combines social interest with positive cooperation and a lively everyday style.
 
 ### 02 — 慢热侦察员 | The Slow Scout
+
+**Keywords / 关键词：** Observant · Cautious · Slow to Warm / 善观察 · 谨慎 · 慢热
 Builds familiarity at its own pace. May be connected with familiar people while observing unfamiliar people or places before engaging. Caution does not automatically mean fear, defensiveness, or poor adaptability.
 
 ### 03 — 派对领航员 | The Party Navigator
+
+**Keywords / 关键词：** Outgoing · Playful · Energetic / 外向 · 爱玩 · 活跃
 Highly social and activity-oriented. Enjoys interaction and often brings enthusiasm to play and shared activities.
 
 ### 04 — 稳稳搭档 | The Steady Sidekick
+
+**Keywords / 关键词：** Reliable · Cooperative · Steady / 可靠 · 善合作 · 稳定
 Often responsive to familiar guidance and comfortable with predictable routines. Cooperation can be strong without needing constant activity or attention.
 
 ### 05 — 奇思妙嗅家 | The Curious Sniffer
+
+**Keywords / 关键词：** Curious · Exploratory · Scent-led / 好奇 · 爱探索 · 嗅觉敏锐
 Enjoys exploration, discovering details, and investigating the environment. May prefer self-directed discovery and sensory exploration.
 
 ### 06 — 温柔界线家 | The Gentle Gatekeeper
+
+**Keywords / 关键词：** Affectionate · Boundaried · Selective / 亲近 · 有边界 · 有选择性
 Can be socially connected and welcoming while also showing clear boundaries in particular contexts, such as resting space, household entry, or an established interaction. The profile describes observable boundary responses; it does not assume protective intent.
 
 ### 07 — 社交调频师 | The Social DJ
+
+**Keywords / 关键词：** Socially Selective · Context-aware · Flexible / 社交有选择 · 看重情境 · 灵活互动
 Shows different social preferences depending on the interaction partner or context. For example, may be more open to people than to unfamiliar dogs.
 
 ### 08 — 自在独行客 | The Free Roamer
+
+**Keywords / 关键词：** Independent · Self-directed · Exploratory / 独立 · 自主 · 爱探索
 Comfortable following its own rhythm and exploring independently. May not seek continuous social interaction or owner engagement.
 
 ### 09 — 静观哨兵 | The Quiet Sentinel
+
+**Keywords / 关键词：** Alert · Watchful · Responsive / 警觉 · 善观察 · 反应敏锐
 Attentive to environmental changes and unexpected stimuli. May monitor surroundings carefully and can show boundary-related responses. High alertness does not necessarily mean low sociability or slow recovery.
 
 ### 10 — 安静守候者 | The Quiet Anchor
+
+**Keywords / 关键词：** Calm · Easygoing · Routine-loving / 平和 · 随和 · 偏好规律
 Often prefers calm companionship, rest, and a stable daily rhythm. Can be comfortable and adaptable without needing frequent activity or interaction.
 
 ### 11 — 灵感追踪手 | The Puzzle Chaser
+
+**Keywords / 关键词：** Curious · Persistent · Problem-solving / 好奇 · 有毅力 · 善于解题
 Enjoys challenges, exploration, and sustained attempts at tasks. Often combines curiosity with strong engagement in learning or problem-solving.
 
 ### 12 — 灵活合拍家 | The Easygoing All-Rounder
+
+**Keywords / 关键词：** Balanced · Adaptable · Versatile / 均衡 · 适应力强 · 灵活多面
 Shows a relatively balanced combination of social interest, cooperation, activity, and adjustment. May adapt its behaviour across different situations.
 
 ## 3. Cross-feature reference vectors
