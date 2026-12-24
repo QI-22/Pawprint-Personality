@@ -150,9 +150,10 @@ h1{margin:0 auto;text-align:center;font-size:clamp(25px,3.5vw,33px);font-weight:
     <p class="description" id="questionDescription"></p>
     <div class="question-panel">
       <div class="options" id="answerOptions"></div>
-      <p class="helper" id="answerHint" aria-live="polite">Choose an answer to move to the next question automatically.</p>
+      <p class="helper" id="answerHint" aria-live="polite">Choose the answer that best describes your dog's usual behaviour.</p>
       <div class="nav">
         <button class="nav-btn" type="button" id="backButton">← BACK</button>
+        <button class="nav-btn primary" type="button" id="nextButton" disabled>CONTINUE →</button>
       </div>
     </div>
     <p class="footer-note">A little discovery, a lot of wagging.</p>
@@ -225,10 +226,7 @@ trainingOptions.forEach(b=>b.addEventListener("click",()=>chooseTraining(b.datas
 trainingBack.addEventListener("click",()=>{window.location.href="meet-your-dog.html";});
 startButton.addEventListener("click",()=>{
   if(!training)return;
-  savePreview();
-  trainingScreen.classList.add("hidden");
-  questionScreen.classList.remove("hidden");
-  renderQuestion();
+  savePreview();trainingScreen.classList.add("hidden");questionScreen.classList.remove("hidden");renderQuestion();
 });
 function renderQuestion(){
   const q=questions[index],num=index+1;
@@ -244,6 +242,7 @@ function renderQuestion(){
   container.appendChild(makeOption("N/A","Not observed / Not applicable",current?.status==="unobserved"||current?.status==="not_applicable",true));
   document.getElementById("answerHint").textContent="Choose the answer that best describes your dog's usual behaviour.";
   document.getElementById("backButton").disabled=index===0;
+  updateNext();
 }
 function makeOption(letter,copy,selected,isNA){
   const b=document.createElement("button");b.type="button";b.className="option"+(isNA?" na":"")+(selected?" selected":"");
@@ -257,28 +256,22 @@ function makeOption(letter,copy,selected,isNA){
     else answers[q.id]={answer:letter,score:null,status:"valid"};
     [...document.querySelectorAll(".option")].forEach(x=>{x.classList.remove("selected");x.setAttribute("aria-pressed","false");});
     b.classList.add("selected");b.setAttribute("aria-pressed","true");
-    savePreview();
-    advanceQuestion();
+    savePreview();updateNext();
   });
   return b;
 }
-function advanceQuestion(){
-  if(index<questions.length-1){
-    index++;
-    renderQuestion();
-    window.scrollTo({top:0,behavior:"smooth"});
-  }else{
-    savePreview();
-    questionScreen.classList.add("hidden");
-    completeScreen.classList.remove("hidden");
-  }
-}
+function hasAnswer(q){return !!answers[q.id];}
+function updateNext(){document.getElementById("nextButton").disabled=!hasAnswer(questions[index]);}
 document.getElementById("backButton").addEventListener("click",()=>{if(index>0){index--;renderQuestion();}});
+document.getElementById("nextButton").addEventListener("click",()=>{
+  if(!hasAnswer(questions[index]))return;
+  if(index<questions.length-1){index++;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}
+  else{savePreview();questionScreen.classList.add("hidden");completeScreen.classList.remove("hidden");}
+});
 const savedProfile=(()=>{try{return JSON.parse(sessionStorage.getItem(profileKey)||"{}");}catch(e){return {};}})();
 document.getElementById("recipientName").textContent=savedProfile.dogName||"your dog";
 document.getElementById("openStoryButton").addEventListener("click",()=>{
-  completeScreen.classList.add("opened");
-  document.getElementById("envelopeNote").textContent="YOUR DOG'S PERSONALITY ARCHIVE IS COMING TO LIFE.";
+  window.location.href="dog-profile.html";
 });
 document.getElementById("reviewButton").addEventListener("click",()=>{index=0;completeScreen.classList.remove("opened");completeScreen.classList.add("hidden");questionScreen.classList.remove("hidden");renderQuestion();});
 </script>
