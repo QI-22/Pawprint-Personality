@@ -53,13 +53,18 @@ h1{margin:0 auto;text-align:center;font-size:clamp(28px,4.2vw,38px);font-weight:
 .footer-note{margin:22px 0 0;text-align:center;font:9px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#795d43}
 .hidden{display:none!important}
 .intro-card{padding:clamp(24px,5vw,40px);border:1px solid rgba(116,82,51,.28);border-radius:5px;background:rgba(248,239,222,.72);box-shadow:0 12px 36px rgba(54,34,19,.07);backdrop-filter:blur(3px)}
-.training-options{display:grid;gap:11px;margin-top:26px}
-.training-option{display:flex;align-items:flex-start;gap:13px;width:100%;padding:16px;border:1px solid var(--line);border-radius:4px;background:rgba(255,250,240,.58);text-align:left;cursor:pointer;color:var(--ink)}
-.training-option.selected{border-color:var(--clay);background:rgba(166,83,49,.12)}
-.training-option .num{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:50%;background:#ead9c1;font:700 11px Arial,sans-serif;color:#5b3923}
+.training-options{display:grid;gap:10px;margin-top:26px}
+.training-option{position:relative;display:flex;align-items:center;gap:15px;width:100%;min-height:66px;padding:13px 17px;border:1px solid #b99b78;border-left:4px solid #b99b78;border-radius:4px;background:rgba(255,250,240,.72);text-align:left;cursor:pointer;color:var(--ink);transition:background .16s,border-color .16s,transform .16s,box-shadow .16s}
+.training-option:nth-child(2){background:rgba(244,231,210,.82)}
+.training-option:nth-child(3){background:rgba(235,229,207,.82)}
+.training-option:nth-child(4){background:rgba(226,218,199,.82)}
+.training-option:hover{border-color:var(--clay);border-left-color:var(--clay);transform:translateY(-1px);box-shadow:0 4px 12px rgba(54,34,19,.08)}
+.training-option.selected{border:1.5px solid var(--clay);border-left:5px solid var(--clay);background:rgba(166,83,49,.19);box-shadow:inset 0 0 0 1px rgba(166,83,49,.12),0 4px 12px rgba(54,34,19,.08)}
+.training-option .num{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:3px;background:#dfc9aa;font:700 12px Arial,sans-serif;color:#5b3923}
 .training-option.selected .num{background:var(--clay);color:white}
-.training-option strong{display:block;margin:1px 0 5px;font:700 12px Arial,sans-serif}
-.training-option small{display:block;font:12px/1.5 Arial,sans-serif;color:var(--muted)}
+.training-option strong{display:block;margin:0;font:700 13px/1.4 Arial,sans-serif;letter-spacing:.01em;color:var(--ink)}
+.training-option.selected strong{color:#71391f}
+.training-option small{display:none}
 .followup{margin-top:20px;padding:17px;border:1px solid rgba(116,82,51,.22);background:rgba(255,250,240,.42)}
 .followup p{margin:0 0 12px;font:700 11px/1.5 Arial,sans-serif;letter-spacing:.04em}
 .followup-row{display:flex;gap:10px}
@@ -93,12 +98,12 @@ h1{margin:0 auto;text-align:center;font-size:clamp(28px,4.2vw,38px);font-weight:
     <p class="description">This helps us understand which behaviours your dog has had a chance to learn. Every dog learns at their own pace.</p>
     <div class="intro-card">
       <div class="topline"><span>TRAINING BACKGROUND</span><span>SETUP</span></div>
-      <h2 style="font-size:20px;font-weight:400;line-height:1.35;margin:0">How would you describe your dog's experience with basic training?</h2>
+      <h2 style="font-size:20px;font-weight:400;line-height:1.35;margin:0">How would you describe your dog's experience with training?</h2>
       <div class="training-options" id="trainingOptions">
-        <button class="training-option" data-training="A" type="button"><span class="num">01</span><span><strong>They've had structured training</strong><small>They know several basic cues, such as Sit, Stay or Come.</small></span></button>
-        <button class="training-option" data-training="B" type="button"><span class="num">02</span><span><strong>They've had some training</strong><small>They know a few simple cues.</small></span></button>
-        <button class="training-option" data-training="C" type="button"><span class="num">03</span><span><strong>Mostly everyday guidance</strong><small>No formal training, but they may know some simple cues.</small></span></button>
-        <button class="training-option" data-training="D" type="button"><span class="num">04</span><span><strong>Little or no training</strong><small>They haven't learned basic cues, or I'm not sure what they know.</small></span></button>
+        <button class="training-option" data-training="A" type="button"><span class="num">01</span><span><strong>Regular, structured training</strong></span></button>
+        <button class="training-option" data-training="B" type="button"><span class="num">02</span><span><strong>Some training</strong></span></button>
+        <button class="training-option" data-training="C" type="button"><span class="num">03</span><span><strong>Everyday learning, no formal training</strong></span></button>
+        <button class="training-option" data-training="D" type="button"><span class="num">04</span><span><strong>Little or no training yet</strong></span></button>
       </div>
       <div id="trainingFollowup" class="followup hidden">
         <p>Has your dog learned at least one simple cue, such as Sit, Stay or Come?</p>
