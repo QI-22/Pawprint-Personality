@@ -82,6 +82,34 @@ h1{margin:0 auto;text-align:center;font-size:clamp(25px,3.5vw,33px);font-weight:
  .nav{margin-top:11px}.nav-btn{min-height:39px}
  .nav-btn{min-width:112px;padding:0 13px}
 }
+
+#completeScreen{position:fixed;inset:0;z-index:20;background:#24150e url("../background3.jpeg") center center/cover no-repeat;overflow:hidden}
+.envelope-scene{position:relative;width:100%;height:100%;min-height:100vh}
+.letter-address{position:absolute;top:33%;left:50%;transform:translate(-50%,-50%);width:min(48%,520px);text-align:left;padding-left:2%;font:italic clamp(19px,2.5vw,30px) Georgia,serif;color:#5b3923;letter-spacing:.01em}
+.letter-address span{font-style:normal}
+.letter-message{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);width:min(42%,470px);margin:0;text-align:center;font:italic clamp(12px,1.35vw,16px)/1.5 Georgia,serif;color:#77583d;opacity:0;transition:opacity .5s ease}
+.paw-open-button{position:absolute;top:70%;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border:1px solid rgba(241,223,198,.85);border-radius:50%;background:rgba(43,25,15,.84);color:#f1dfc6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.25);transition:transform .2s ease,background .2s ease}
+.paw-open-button svg{width:34px;height:34px;fill:currentColor}
+.paw-open-button span{font:700 8px Arial,sans-serif;letter-spacing:.16em}
+.paw-open-button:hover{transform:translate(-50%,-50%) scale(1.07);background:#a65331}
+.paw-open-button:focus-visible,.review-link:focus-visible{outline:2px solid #f1dfc6;outline-offset:4px}
+.review-link{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);border:0;background:transparent;color:#f1dfc6;text-decoration:underline;text-underline-offset:4px;font:9px Arial,sans-serif;letter-spacing:.14em;cursor:pointer;opacity:.8}
+.envelope-note{position:absolute;bottom:9px;left:0;width:100%;margin:0;text-align:center;color:#e8d2b4;font:8px Arial,sans-serif;letter-spacing:.16em;opacity:.8}
+#completeScreen.opened .letter-message{opacity:1}
+#completeScreen.opened .paw-open-button{background:#a65331}
+#completeScreen.opened .paw-open-button span{font-size:0}
+#completeScreen.opened .paw-open-button span:after{content:"OPENED";font-size:8px}
+#completeScreen.opened .letter-address{font-size:clamp(18px,2.3vw,27px)}
+@media(max-width:600px){
+ #completeScreen{background-size:auto 82%;background-position:center center;background-color:#24150e}
+ .letter-address{top:37%;width:72%;padding-left:1%;font-size:20px}
+ .letter-message{top:45%;width:65%;font-size:13px}
+ .paw-open-button{top:68%;width:68px;height:68px}
+ .paw-open-button svg{width:30px;height:30px}
+ .review-link{bottom:28px}
+}
+@media(prefers-reduced-motion:reduce){.letter-message,.paw-open-button{transition:none!important}}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 </style>
 </head>
@@ -109,14 +137,7 @@ h1{margin:0 auto;text-align:center;font-size:clamp(25px,3.5vw,33px);font-weight:
         <button class="training-option" data-training="C" type="button"><span class="num">03</span><span><strong>Everyday learning, no formal training</strong></span></button>
         <button class="training-option" data-training="D" type="button"><span class="num">04</span><span><strong>Little or no training yet</strong></span></button>
       </div>
-      <div id="trainingFollowup" class="followup hidden">
-        <p>Has your dog learned at least one simple cue, such as Sit, Stay or Come?</p>
-        <div class="followup-row">
-          <button type="button" data-learned="yes">YES</button>
-          <button type="button" data-learned="no">NO / NOT SURE</button>
-        </div>
-      </div>
-      <p class="helper" id="trainingHint" aria-live="polite">This is background information only. It won't affect your dog's personality score.</p>
+      
       <div class="nav"><button class="nav-btn" type="button" id="trainingBack">← BACK</button><button class="nav-btn primary" type="button" id="startQuestions" disabled>START QUESTIONS →</button></div>
     </div>
   </div>
@@ -139,14 +160,22 @@ h1{margin:0 auto;text-align:center;font-size:clamp(25px,3.5vw,33px);font-weight:
   </div>
 
   <div id="completeScreen" class="hidden">
-    <p class="kicker">YOU MADE IT · 20 / 20</p>
-    <h1>Every little detail adds to their story.</h1>
-    <p class="description">Your answers are ready for the next step. This preview stores them in this browser session only.</p>
-    <div class="intro-card" style="text-align:center">
-      <p style="font:11px Arial,sans-serif;line-height:1.7;color:var(--muted)">Questionnaire preview complete. The next stage will calculate the personality profile and reveal your dog's results.</p>
-      <button class="nav-btn primary" id="reviewButton" type="button">REVIEW ANSWERS</button>
-      <p class="helper" id="saveStatus" aria-live="polite"></p>
-    </div>
+    <section class="envelope-scene" aria-label="A letter for your dog">
+      <div class="letter-address" id="letterAddress">To: <span id="recipientName">your dog</span></div>
+      <p class="letter-message" id="letterMessage">A little story, written just for them.</p>
+      <button class="paw-open-button" id="openStoryButton" type="button" aria-label="Open your dog's letter">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <ellipse cx="50" cy="66" rx="25" ry="19"/>
+          <ellipse cx="22" cy="43" rx="10" ry="14" transform="rotate(-22 22 43)"/>
+          <ellipse cx="42" cy="27" rx="10" ry="14" transform="rotate(-8 42 27)"/>
+          <ellipse cx="63" cy="27" rx="10" ry="14" transform="rotate(8 63 27)"/>
+          <ellipse cx="81" cy="43" rx="10" ry="14" transform="rotate(22 81 43)"/>
+        </svg>
+        <span>OPEN</span>
+      </button>
+      <button class="review-link" id="reviewButton" type="button">REVIEW ANSWERS</button>
+      <p class="envelope-note" id="envelopeNote" aria-live="polite">A LITTLE DISCOVERY, A LOT OF WAGGING.</p>
+    </section>
   </div>
 </section>
 </main>
@@ -157,7 +186,7 @@ const questions = [
 { id:"Q02",dim:"SOCIAL BONDING",title:"When a friendly stranger approaches, how does your dog usually respond?",desc:"Imagine someone unfamiliar approaching calmly and giving your dog space to respond.",choices:["Usually keeps some distance without seeming particularly uneasy.","Watches the person first, then may approach to have a sniff.","Is generally happy to approach, wag their tail or interact.","Is very enthusiastic, approaching eagerly, licking or repeatedly seeking attention."]},
 { id:"Q03",dim:"SOCIAL BONDING",title:"When you meet an unfamiliar dog during a walk, what does your dog usually do?",desc:"Think about their natural response when another dog is nearby. Keeping a comfortable distance is perfectly normal.",choices:["Usually doesn't approach and simply carries on or keeps a little distance.","Notices the other dog and may sniff or watch briefly, without necessarily interacting.","Is usually happy to approach and say hello or interact.","Really enjoys meeting other dogs and may actively invite play or keep seeking interaction."]},
 { id:"Q04",dim:"COOPERATION & LEARNING",title:"When you call your dog's name in a familiar, quiet place, how do they usually respond?",desc:"Think about an ordinary moment at home or somewhere your dog knows well.",choices:["Usually shows little response and carries on with what they're doing.","Glances towards you briefly, then returns to their activity.","Usually keeps their attention on you, waiting for what comes next.","Usually comes over to you to see what you'd like."]},
-{ id:"Q05",dim:"COOPERATION & LEARNING",title:"When you ask your dog to follow a familiar command, how do they usually respond?",desc:"Think of a simple cue they've already learned, such as Sit, Stay or Come, in a familiar and quiet environment.",choices:["Usually needs several reminders before responding.","Usually responds after one or a few repeated prompts.","Usually follows the cue when they hear it.","Usually responds quickly, even when distracted by something else."],conditional:true},
+{ id:"Q05",dim:"COOPERATION & LEARNING",title:"When you ask your dog to follow a familiar command, how do they usually respond?",desc:"Think of a simple cue your dog may know, such as Sit, Stay or Come, in a familiar and quiet environment. If they haven't learned a cue yet, choose Not observed / Not applicable.",choices:["Usually needs several reminders before responding.","Usually responds after one or a few repeated prompts.","Usually follows the cue when they hear it.","Usually responds quickly, even when distracted by something else."]},
 { id:"Q06",dim:"COOPERATION & LEARNING",title:"When you introduce a simple task your dog hasn't tried before, what do they usually do?",desc:"For example, finding a hidden toy or exploring a new puzzle toy. Use an activity that is safe and suitable for your dog.",choices:["Usually isn't very interested and soon walks away.","Tries briefly, but may give up when it becomes difficult.","Is willing to try repeatedly and explore different ways to solve it.","Gets deeply involved and keeps exploring until they work it out or complete the task."]},
 { id:"Q07",dim:"ENERGY & EXPLORATION",title:"When you visit an outdoor place your dog knows well, how do they usually behave?",desc:"Think of a familiar park, walking trail or outdoor activity area.",choices:["Usually takes it easy, enjoys a gentle walk and pauses now and then.","Looks and sniffs around, exploring at their own pace.","Enjoys actively exploring and keeps looking for new places or interesting things.","Gets very excited outdoors, running, chasing or constantly looking for activity."]},
 { id:"Q08",dim:"ENERGY & EXPLORATION",title:"When doing an activity they love, how long does your dog usually stay interested?",desc:"Think of a game they genuinely enjoy, such as fetch, tug or chasing a favourite toy.",choices:["Usually enjoys it briefly, then chooses to stop after a few minutes.","Stays interested for a while, but is easily drawn to other things.","Keeps playing enthusiastically and often asks to continue.","Can stay highly engaged for a long time and comes back for more after a short break."]},
@@ -179,40 +208,24 @@ const trainingScreen=document.getElementById("trainingScreen");
 const questionScreen=document.getElementById("questionScreen");
 const completeScreen=document.getElementById("completeScreen");
 const trainingOptions=[...document.querySelectorAll(".training-option")];
-const followup=document.getElementById("trainingFollowup");
 const startButton=document.getElementById("startQuestions");
 const trainingBack=document.getElementById("trainingBack");
-const learnedButtons=[...document.querySelectorAll("[data-learned]")];
-let training=null, learned=null, index=0;
+let training=null, index=0;
 const answers={};
 const profileKey="headtiltDogProfile";
 function savePreview(){
-  const payload={training,learned,answers,questionnaireVersion:"V1.5",savedAt:new Date().toISOString()};
+  const payload={training,answers,questionnaireVersion:"V1.5",savedAt:new Date().toISOString()};
   try{sessionStorage.setItem("headtiltQuestionnairePreview",JSON.stringify(payload));}catch(e){}
 }
-function q05Applicable(){return training==="A"||training==="B"||(training==="C"&&learned==="yes");}
 function chooseTraining(value){
-  training=value;learned=null;
+  training=value;
   trainingOptions.forEach(b=>b.classList.toggle("selected",b.dataset.training===value));
-  followup.classList.toggle("hidden",value!=="C");
-  learnedButtons.forEach(b=>b.classList.remove("selected"));
-  startButton.disabled=true;
-  if(value==="A"||value==="B"||value==="D"){startButton.disabled=false;}
-  document.getElementById("trainingHint").textContent=value==="D"?"Q05 will be marked Not applicable because your dog may not have learned a relevant cue.":"This is background information only. It won't affect your dog's personality score.";
-  if(value==="C")document.getElementById("trainingHint").textContent="One quick clarification helps us decide whether Q05 applies.";
+  startButton.disabled=false;
 }
 trainingOptions.forEach(b=>b.addEventListener("click",()=>chooseTraining(b.dataset.training)));
-learnedButtons.forEach(b=>b.addEventListener("click",()=>{
-  learned=b.dataset.learned;
-  learnedButtons.forEach(x=>x.classList.toggle("selected",x===b));
-  startButton.disabled=false;
-  document.getElementById("trainingHint").textContent=learned==="yes"?"Great — Q05 will be included.":"Q05 will be marked Not applicable.";
-}));
 trainingBack.addEventListener("click",()=>{window.location.href="meet-your-dog.html";});
 startButton.addEventListener("click",()=>{
   if(!training)return;
-  if(training==="C"&&!learned)return;
-  if(!q05Applicable())answers.Q05={answer:"NA",score:null,status:"not_applicable"};
   savePreview();trainingScreen.classList.add("hidden");questionScreen.classList.remove("hidden");renderQuestion();
 });
 function renderQuestion(){
@@ -225,14 +238,9 @@ function renderQuestion(){
   document.getElementById("questionDescription").textContent=q.desc;
   const container=document.getElementById("answerOptions");container.innerHTML="";
   const current=answers[q.id];
-  if(q.conditional&&!q05Applicable()){
-    const note=document.createElement("div");note.className="followup";note.innerHTML="<p>Not applicable</p><span style='font:12px/1.6 Arial,sans-serif;color:var(--muted)'>Based on the training background you provided, this question won't be scored.</span>";container.appendChild(note);
-    document.getElementById("answerHint").textContent="This question is skipped and won't count as a low score.";
-  }else{
-    q.choices.forEach((copy,i)=>container.appendChild(makeOption(String.fromCharCode(65+i),copy,current?.answer===String.fromCharCode(65+i),false)));
-    container.appendChild(makeOption("N/A","Not observed / Not applicable",current?.status==="unobserved"||current?.status==="not_applicable",true));
-    document.getElementById("answerHint").textContent="Choose the answer that best describes your dog's usual behaviour.";
-  }
+  q.choices.forEach((copy,i)=>container.appendChild(makeOption(String.fromCharCode(65+i),copy,current?.answer===String.fromCharCode(65+i),false)));
+  container.appendChild(makeOption("N/A","Not observed / Not applicable",current?.status==="unobserved"||current?.status==="not_applicable",true));
+  document.getElementById("answerHint").textContent="Choose the answer that best describes your dog's usual behaviour.";
   document.getElementById("backButton").disabled=index===0;
   updateNext();
 }
@@ -252,10 +260,7 @@ function makeOption(letter,copy,selected,isNA){
   });
   return b;
 }
-function hasAnswer(q){
-  if(q.id==="Q05"&&!q05Applicable())return true;
-  return !!answers[q.id];
-}
+function hasAnswer(q){return !!answers[q.id];}
 function updateNext(){document.getElementById("nextButton").disabled=!hasAnswer(questions[index]);}
 document.getElementById("backButton").addEventListener("click",()=>{if(index>0){index--;renderQuestion();}});
 document.getElementById("nextButton").addEventListener("click",()=>{
@@ -263,7 +268,14 @@ document.getElementById("nextButton").addEventListener("click",()=>{
   if(index<questions.length-1){index++;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}
   else{savePreview();questionScreen.classList.add("hidden");completeScreen.classList.remove("hidden");}
 });
-document.getElementById("reviewButton").addEventListener("click",()=>{index=0;completeScreen.classList.add("hidden");questionScreen.classList.remove("hidden");renderQuestion();});
+const savedProfile=(()=>{try{return JSON.parse(sessionStorage.getItem(profileKey)||"{}");}catch(e){return {};}})();
+document.getElementById("recipientName").textContent=savedProfile.dogName||"your dog";
+document.getElementById("openStoryButton").addEventListener("click",()=>{
+  completeScreen.classList.add("opened");
+  document.getElementById("letterMessage").textContent="Their answers have been gathered. Their personality story is the next chapter.";
+  document.getElementById("envelopeNote").textContent="LETTER OPENED · HEADTILT";
+});
+document.getElementById("reviewButton").addEventListener("click",()=>{index=0;completeScreen.classList.remove("opened");completeScreen.classList.add("hidden");questionScreen.classList.remove("hidden");renderQuestion();});
 </script>
 </body>
 </html>
