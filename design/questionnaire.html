@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f0e4d0">
+<title>Your Dog's Story — HeadTilt</title>
+<style>
+:root{--espresso:#2b190f;--paper:#f0e4d0;--paper-light:#f7eddd;--ink:#382719;--muted:#77583d;--clay:#a65331;--clay-hover:#b56540;--cream:#f1dfc6;--line:#cbb18f;--sage:#899078}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:var(--ink)}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--paper) url("../background2.jpeg") center top/cover fixed no-repeat}
+body:before{content:"";position:fixed;inset:0;background:rgba(240,228,208,.82);pointer-events:none}
+button{font:inherit}
+.page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+.site-header{height:72px;padding:0 clamp(20px,5vw,64px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(91,57,35,.18);background:rgba(240,228,208,.72)}
+.brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-size:28px;letter-spacing:-1.2px}
+.brand-mark{width:38px;height:34px;display:block;flex:none;fill:currentColor}
+.header-note{font:10px Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
+main{width:min(100% - 36px,760px);margin:0 auto;flex:1;display:flex;align-items:center;justify-content:center;padding:38px 0 44px}
+.quiz-wrap{width:100%;max-width:650px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font:10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.progress-track{height:5px;background:rgba(91,57,35,.16);border-radius:20px;overflow:hidden;margin-bottom:35px}
+.progress-fill{height:100%;width:0;background:var(--clay);border-radius:20px;transition:width .25s ease}
+.kicker{margin:0 0 14px;text-align:center;font:700 10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--clay)}
+h1{margin:0 auto;text-align:center;font-size:clamp(34px,5.4vw,49px);font-weight:400;letter-spacing:-.045em;line-height:1.12;color:var(--ink);max-width:650px}
+.description{max-width:570px;margin:15px auto 29px;text-align:center;font:14px/1.75 Arial,sans-serif;color:var(--muted)}
+.question-panel{padding:clamp(22px,4vw,34px);border:1px solid rgba(116,82,51,.28);border-radius:5px;background:rgba(248,239,222,.66);box-shadow:0 12px 36px rgba(54,34,19,.06);backdrop-filter:blur(3px)}
+.options{display:grid;gap:11px}
+.option{position:relative;display:flex;align-items:center;gap:13px;width:100%;min-height:67px;padding:13px 16px;border:1px solid var(--line);border-radius:4px;background:rgba(255,250,240,.56);color:var(--ink);text-align:left;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+.option:hover{border-color:#a77d59;background:rgba(255,250,240,.82);transform:translateY(-1px)}
+.option:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+.option.selected{border:1.5px solid var(--clay);background:rgba(166,83,49,.12);box-shadow:inset 0 0 0 1px rgba(166,83,49,.08)}
+.option-letter{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:50%;background:#ead9c1;color:#5b3923;font:700 12px Arial,sans-serif}
+.option.selected .option-letter{background:var(--clay);color:#fff3e3}
+.option-copy{font:13px/1.55 Arial,sans-serif;color:var(--ink)}
+.option-check{margin-left:auto;flex:none;width:18px;height:18px;border:1px solid #b99d7c;border-radius:50%;display:grid;place-items:center;color:transparent;font:12px Arial,sans-serif}
+.option.selected .option-check{border-color:var(--clay);background:var(--clay);color:white}
+.option.na{min-height:53px;margin-top:5px;background:rgba(232,220,199,.55)}
+.option.na .option-letter{border-radius:4px;background:#e1d4bf;font-size:10px;letter-spacing:-.03em}
+.option.na .option-copy{font-size:12px;color:#684f39}
+.option.na.selected{background:rgba(137,144,120,.17);border-color:var(--sage);box-shadow:none}
+.option.na.selected .option-letter{background:var(--sage);color:white}
+.option.na.selected .option-check{background:var(--sage);border-color:var(--sage);color:white}
+.helper{min-height:17px;margin:13px 0 0;text-align:center;font:11px/1.5 Arial,sans-serif;color:var(--muted)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:25px}
+.nav-btn{min-width:125px;min-height:48px;padding:0 20px;border:1px solid #795035;border-radius:4px;background:transparent;color:var(--ink);font:700 10px Arial,sans-serif;letter-spacing:.14em;cursor:pointer;transition:.18s}
+.nav-btn:hover:not(:disabled){background:rgba(255,250,240,.55)}
+.nav-btn:disabled{opacity:.28;cursor:not-allowed}
+.nav-btn.primary{border-color:#6e3c27;background:var(--clay);color:#fff0dc}
+.nav-btn.primary:hover:not(:disabled){background:var(--clay-hover)}
+.nav-btn.primary:disabled{opacity:.38}
+.footer-note{margin:22px 0 0;text-align:center;font:9px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#795d43}
+.hidden{display:none!important}
+.intro-card{padding:clamp(24px,5vw,40px);border:1px solid rgba(116,82,51,.28);border-radius:5px;background:rgba(248,239,222,.72);box-shadow:0 12px 36px rgba(54,34,19,.07);backdrop-filter:blur(3px)}
+.training-options{display:grid;gap:11px;margin-top:26px}
+.training-option{display:flex;align-items:flex-start;gap:13px;width:100%;padding:16px;border:1px solid var(--line);border-radius:4px;background:rgba(255,250,240,.58);text-align:left;cursor:pointer;color:var(--ink)}
+.training-option.selected{border-color:var(--clay);background:rgba(166,83,49,.12)}
+.training-option .num{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:50%;background:#ead9c1;font:700 11px Arial,sans-serif;color:#5b3923}
+.training-option.selected .num{background:var(--clay);color:white}
+.training-option strong{display:block;margin:1px 0 5px;font:700 12px Arial,sans-serif}
+.training-option small{display:block;font:12px/1.5 Arial,sans-serif;color:var(--muted)}
+.followup{margin-top:20px;padding:17px;border:1px solid rgba(116,82,51,.22);background:rgba(255,250,240,.42)}
+.followup p{margin:0 0 12px;font:700 11px/1.5 Arial,sans-serif;letter-spacing:.04em}
+.followup-row{display:flex;gap:10px}
+.followup button{flex:1;min-height:42px;border:1px solid var(--line);border-radius:4px;background:rgba(255,250,240,.7);font:700 10px Arial,sans-serif;letter-spacing:.1em;cursor:pointer}
+.followup button.selected{border-color:var(--clay);background:rgba(166,83,49,.12);color:var(--clay)}
+@media(max-width:560px){
+ .site-header{height:62px}.brand{font-size:24px}.brand-mark{width:33px;height:30px}.header-note{font-size:8px;letter-spacing:.1em}
+ main{padding:29px 0 34px}.progress-track{margin-bottom:28px}
+ .description{font-size:13px;margin:13px auto 23px}
+ .question-panel{padding:19px 15px}
+ .option{min-height:64px;padding:12px}.option-copy{font-size:12px}
+ .nav-btn{min-width:112px;padding:0 13px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="site-header">
+  <a class="brand" href="../" aria-label="HeadTilt home">
+    <svg class="brand-mark" viewBox="0 0 876 726" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 569.0,569.0 L 564.0,550.0 L 555.0,526.0 L 545.0,505.0 L 529.0,479.0 L 524.0,467.0 L 521.0,447.0 L 524.0,421.0 L 486.0,446.0 L 479.0,453.0 L 466.0,473.0 L 452.0,486.0 L 434.0,496.0 L 415.0,500.0 L 395.0,498.0 L 379.0,491.0 L 363.0,495.0 L 343.0,495.0 L 319.0,489.0 L 300.0,480.0 L 282.0,465.0 L 270.0,449.0 L 268.0,449.0 L 268.0,462.0 L 263.0,485.0 L 240.0,529.0 L 228.0,568.0 L 230.0,572.0 L 267.0,591.0 L 294.0,601.0 L 345.0,613.0 L 391.0,617.0 L 443.0,614.0 L 491.0,604.0 L 535.0,588.0 L 559.0,576.0 Z M 159.0,102.0 L 153.0,113.0 L 148.0,131.0 L 147.0,169.0 L 150.0,188.0 L 161.0,224.0 L 164.0,239.0 L 164.0,252.0 L 159.0,280.0 L 161.0,286.0 L 165.0,290.0 L 171.0,292.0 L 183.0,290.0 L 197.0,282.0 L 207.0,273.0 L 219.0,258.0 L 236.0,227.0 L 255.0,176.0 L 265.0,156.0 L 277.0,138.0 L 294.0,121.0 L 301.0,116.0 L 319.0,107.0 L 325.0,107.0 L 294.0,136.0 L 283.0,150.0 L 272.0,168.0 L 261.0,193.0 L 249.0,227.0 L 238.0,249.0 L 233.0,276.0 L 234.0,300.0 L 241.0,334.0 L 241.0,351.0 L 236.0,366.0 L 234.0,380.0 L 235.0,395.0 L 238.0,406.0 L 243.0,416.0 L 254.0,428.0 L 267.0,435.0 L 277.0,437.0 L 284.0,449.0 L 298.0,464.0 L 318.0,476.0 L 346.0,483.0 L 367.0,482.0 L 380.0,478.0 L 391.0,484.0 L 408.0,488.0 L 421.0,487.0 L 431.0,484.0 L 446.0,476.0 L 458.0,464.0 L 468.0,448.0 L 478.0,437.0 L 506.0,420.0 L 531.0,398.0 L 539.0,388.0 L 550.0,370.0 L 557.0,342.0 L 575.0,288.0 L 579.0,263.0 L 579.0,229.0 L 576.0,210.0 L 577.0,205.0 L 584.0,217.0 L 589.0,233.0 L 591.0,246.0 L 591.0,263.0 L 585.0,297.0 L 570.0,340.0 L 565.0,359.0 L 561.0,382.0 L 561.0,411.0 L 566.0,431.0 L 571.0,441.0 L 579.0,449.0 L 584.0,451.0 L 593.0,449.0 L 599.0,442.0 L 607.0,424.0 L 615.0,413.0 L 628.0,402.0 L 649.0,389.0 L 671.0,372.0 L 693.0,347.0 L 705.0,325.0 L 708.0,315.0 L 708.0,297.0 L 704.0,284.0 L 690.0,260.0 L 656.0,215.0 L 637.0,180.0 L 626.0,163.0 L 615.0,152.0 L 603.0,146.0 L 571.0,146.0 L 550.0,124.0 L 535.0,112.0 L 514.0,99.0 L 494.0,90.0 L 452.0,74.0 L 429.0,68.0 L 405.0,65.0 L 369.0,66.0 L 351.0,48.0 L 339.0,43.0 L 325.0,42.0 L 305.0,47.0 L 261.0,64.0 L 217.0,73.0 L 186.0,82.0 L 170.0,91.0 Z"/></svg>
+    HeadTilt
+  </a>
+  <div class="header-note">Every HeadTilt tells a story.</div>
+</header>
+<main>
+<section class="quiz-wrap">
+  <div id="trainingScreen">
+    <p class="kicker">BEFORE WE BEGIN · NOT SCORED</p>
+    <h1>A little about their training.</h1>
+    <p class="description">This helps us understand which behaviours your dog has had a chance to learn. Every dog learns at their own pace.</p>
+    <div class="intro-card">
+      <div class="topline"><span>TRAINING BACKGROUND</span><span>SETUP</span></div>
+      <h2 style="font-size:20px;font-weight:400;line-height:1.35;margin:0">How would you describe your dog's experience with basic training?</h2>
+      <div class="training-options" id="trainingOptions">
+        <button class="training-option" data-training="A" type="button"><span class="num">01</span><span><strong>They've had structured training</strong><small>They know several basic cues, such as Sit, Stay or Come.</small></span></button>
+        <button class="training-option" data-training="B" type="button"><span class="num">02</span><span><strong>They've had some training</strong><small>They know a few simple cues.</small></span></button>
+        <button class="training-option" data-training="C" type="button"><span class="num">03</span><span><strong>Mostly everyday guidance</strong><small>No formal training, but they may know some simple cues.</small></span></button>
+        <button class="training-option" data-training="D" type="button"><span class="num">04</span><span><strong>Little or no training</strong><small>They haven't learned basic cues, or I'm not sure what they know.</small></span></button>
+      </div>
+      <div id="trainingFollowup" class="followup hidden">
+        <p>Has your dog learned at least one simple cue, such as Sit, Stay or Come?</p>
+        <div class="followup-row">
+          <button type="button" data-learned="yes">YES</button>
+          <button type="button" data-learned="no">NO / NOT SURE</button>
+        </div>
+      </div>
+      <p class="helper" id="trainingHint" aria-live="polite">This is background information only. It won't affect your dog's personality score.</p>
+      <div class="nav"><button class="nav-btn" type="button" id="trainingBack">← BACK</button><button class="nav-btn primary" type="button" id="startQuestions" disabled>START QUESTIONS →</button></div>
+    </div>
+  </div>
+
+  <div id="questionScreen" class="hidden">
+    <div class="topline"><span id="questionCount">QUESTION 01 / 20</span><span id="percent">5% COMPLETE</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <p class="kicker" id="dimensionLabel"></p>
+    <h1 id="questionTitle"></h1>
+    <p class="description" id="questionDescription"></p>
+    <div class="question-panel">
+      <div class="options" id="answerOptions"></div>
+      <p class="helper" id="answerHint" aria-live="polite">Choose the answer that best describes your dog's usual behaviour.</p>
+      <div class="nav">
+        <button class="nav-btn" type="button" id="backButton">← BACK</button>
+        <button class="nav-btn primary" type="button" id="nextButton" disabled>CONTINUE →</button>
+      </div>
+    </div>
+    <p class="footer-note">A little discovery, a lot of wagging.</p>
+  </div>
+
+  <div id="completeScreen" class="hidden">
+    <p class="kicker">YOU MADE IT · 20 / 20</p>
+    <h1>Every little detail adds to their story.</h1>
+    <p class="description">Your answers are ready for the next step. This preview stores them in this browser session only.</p>
+    <div class="intro-card" style="text-align:center">
+      <p style="font:11px Arial,sans-serif;line-height:1.7;color:var(--muted)">Questionnaire preview complete. The next stage will calculate the personality profile and reveal your dog's results.</p>
+      <button class="nav-btn primary" id="reviewButton" type="button">REVIEW ANSWERS</button>
+      <p class="helper" id="saveStatus" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<script>
+const questions = [
+{ id:"Q01",dim:"SOCIAL BONDING",title:"When you or someone familiar comes home, how does your dog usually greet them?",desc:"Think about their typical reaction when a familiar person returns home.",choices:["Usually stays calm, perhaps glancing over before carrying on with their own activity.","Comes over to say hello, get close or give a gentle tail wag.","Gets visibly excited, circling around, nudging or asking for attention.","Greets them with lots of enthusiasm, jumping or finding it hard to settle down."]},
+{ id:"Q02",dim:"SOCIAL BONDING",title:"When a friendly stranger approaches, how does your dog usually respond?",desc:"Imagine someone unfamiliar approaching calmly and giving your dog space to respond.",choices:["Usually keeps some distance without seeming particularly uneasy.","Watches the person first, then may approach to have a sniff.","Is generally happy to approach, wag their tail or interact.","Is very enthusiastic, approaching eagerly, licking or repeatedly seeking attention."]},
+{ id:"Q03",dim:"SOCIAL BONDING",title:"When you meet an unfamiliar dog during a walk, what does your dog usually do?",desc:"Think about their natural response when another dog is nearby. Keeping a comfortable distance is perfectly normal.",choices:["Usually doesn't approach and simply carries on or keeps a little distance.","Notices the other dog and may sniff or watch briefly, without necessarily interacting.","Is usually happy to approach and say hello or interact.","Really enjoys meeting other dogs and may actively invite play or keep seeking interaction."]},
+{ id:"Q04",dim:"COOPERATION & LEARNING",title:"When you call your dog's name in a familiar, quiet place, how do they usually respond?",desc:"Think about an ordinary moment at home or somewhere your dog knows well.",choices:["Usually shows little response and carries on with what they're doing.","Glances towards you briefly, then returns to their activity.","Usually keeps their attention on you, waiting for what comes next.","Usually comes over to you to see what you'd like."]},
+{ id:"Q05",dim:"COOPERATION & LEARNING",title:"When you ask your dog to follow a familiar command, how do they usually respond?",desc:"Think of a simple cue they've already learned, such as Sit, Stay or Come, in a familiar and quiet environment.",choices:["Usually needs several reminders before responding.","Usually responds after one or a few repeated prompts.","Usually follows the cue when they hear it.","Usually responds quickly, even when distracted by something else."],conditional:true},
+{ id:"Q06",dim:"COOPERATION & LEARNING",title:"When you introduce a simple task your dog hasn't tried before, what do they usually do?",desc:"For example, finding a hidden toy or exploring a new puzzle toy. Use an activity that is safe and suitable for your dog.",choices:["Usually isn't very interested and soon walks away.","Tries briefly, but may give up when it becomes difficult.","Is willing to try repeatedly and explore different ways to solve it.","Gets deeply involved and keeps exploring until they work it out or complete the task."]},
+{ id:"Q07",dim:"ENERGY & EXPLORATION",title:"When you visit an outdoor place your dog knows well, how do they usually behave?",desc:"Think of a familiar park, walking trail or outdoor activity area.",choices:["Usually takes it easy, enjoys a gentle walk and pauses now and then.","Looks and sniffs around, exploring at their own pace.","Enjoys actively exploring and keeps looking for new places or interesting things.","Gets very excited outdoors, running, chasing or constantly looking for activity."]},
+{ id:"Q08",dim:"ENERGY & EXPLORATION",title:"When doing an activity they love, how long does your dog usually stay interested?",desc:"Think of a game they genuinely enjoy, such as fetch, tug or chasing a favourite toy.",choices:["Usually enjoys it briefly, then chooses to stop after a few minutes.","Stays interested for a while, but is easily drawn to other things.","Keeps playing enthusiastically and often asks to continue.","Can stay highly engaged for a long time and comes back for more after a short break."]},
+{ id:"Q09",dim:"ENERGY & EXPLORATION",title:"When there's no planned walk or playtime at home, how does your dog usually spend their free time?",desc:"Think about an ordinary day when nobody is actively entertaining them.",choices:["Spends most of the time resting or relaxing quietly.","Naturally switches between resting and short bursts of activity.","Often looks for toys, explores the home or invites someone to interact.","Finds it hard to stay settled for long and often looks for something to do or someone to engage with."]},
+{ id:"Q10",dim:"ALERTNESS & SENSITIVITY",title:"When something unexpected happens nearby, how does your dog usually react?",desc:"For example, a car horn, a distant firework or a sudden loud noise. Only consider events that happen naturally.",choices:["Usually doesn't seem particularly bothered and carries on.","Briefly notices or turns to look, then quickly returns to what they were doing.","Is clearly startled and stays focused on the event or where the sound came from.","Has a strong reaction, such as jumping, barking, moving away or seeming unsettled."]},
+{ id:"Q11",dim:"ALERTNESS & SENSITIVITY",title:"When encountering an unfamiliar surface or route, how does your dog usually respond?",desc:"For example, a metal grate, an unfamiliar staircase or an unusual floor. Don't use unsafe surfaces or force your dog to cross them.",choices:["Usually walks across naturally without much hesitation.","Pauses or slows down briefly, then continues.","Carefully looks over the surface or route before deciding to cross.","Shows clear hesitation or avoids it, perhaps needing time or gentle guidance from someone familiar."]},
+{ id:"Q12",dim:"ALERTNESS & SENSITIVITY",title:"When something in a familiar home environment changes, what does your dog usually do?",desc:"For example, furniture has moved or a large unfamiliar object has appeared.",choices:["Usually doesn't pay much attention and quickly carries on as normal.","Notices the change briefly, then returns to normal activity.","Keeps checking or watching the change and takes a while to settle back in.","Seems clearly uneasy or avoids the changed area, remaining on alert."]},
+{ id:"Q13",dim:"PROTECTIVE TENDENCIES",title:"When an unfamiliar visitor arrives at your front door and is about to enter, how does your dog usually respond?",desc:"Think about their everyday response to visitors. Do not arrange a test or encourage guarding behaviour.",choices:["Usually stays calm and pays little attention to whether the person enters.","Notices the visitor and watches for a while, but rarely gets involved.","Keeps watching the visitor and may bark or stay near the entrance.","Shows clear blocking or defensive behaviour, such as persistent barking or standing in the visitor's way."]},
+{ id:"Q14",dim:"PROTECTIVE TENDENCIES",title:"When your dog is resting and someone approaches or needs them to move, how do they usually respond?",desc:"Think only of naturally occurring, familiar situations. Never deliberately disturb or startle a resting dog.",choices:["Usually accepts it comfortably and may continue resting or move along.","Briefly notices the person but doesn't seem particularly bothered.","May choose to move away or use body language to show they would rather not be disturbed.","May show a clear defensive response, such as becoming still, growling or trying to prevent further approach."]},
+{ id:"Q15",dim:"PROTECTIVE TENDENCIES",title:"When your dog is playing with a familiar dog and another dog joins in, what do they usually do?",desc:"Think about interactions you've already observed. Never introduce a dog or create a situation to test this.",choices:["Usually welcomes the newcomer and carries on playing together.","Briefly watches the newcomer, then continues the interaction.","May interact less with the newcomer or try to keep the original play pairing.","May clearly reject or guard the interaction, such as blocking the newcomer or repeatedly trying to drive them away."]},
+{ id:"Q16",dim:"ADAPTABILITY & RECOVERY",title:"When your dog enters an unfamiliar place for the first time, how do they usually behave?",desc:"For example, a new park, a friend's home or an unfamiliar indoor space.",choices:["Usually seems relaxed and starts behaving normally quite quickly.","Looks around first, then gradually begins to explore.","Needs more time to observe and tends to stay close to someone familiar at first.","Seems clearly uncomfortable and may avoid exploring or be reluctant to enter."]},
+{ id:"Q17",dim:"ADAPTABILITY & RECOVERY",title:"When a familiar daily routine suddenly changes, how does your dog usually respond?",desc:"For example, a walk happens at a different time or someone comes home later than usual.",choices:["Usually accepts the change naturally and adjusts quickly.","Notices the change but soon settles into the new routine.","Keeps waiting for the usual routine or seems unsettled for a while.","Is noticeably affected and takes a long time to adjust or return to normal."]},
+{ id:"Q18",dim:"ADAPTABILITY & RECOVERY",title:"After something has startled or unsettled your dog, how long do they usually take to return to normal?",desc:"Think of a naturally occurring event, such as a sudden loud noise that has already stopped. Never create a scare to test them.",choices:["Usually recovers very quickly and almost immediately returns to what they were doing.","Looks around briefly, then gradually settles back into normal activity.","Needs some time to relax and may remain watchful or less active for a while.","Remains tense, avoids the area or struggles to return to normal for quite some time."]},
+{ id:"Q19",dim:"A FEW MORE THINGS",title:"When you calmly remind your dog to stop something they've already learned not to do, how do they usually respond?",desc:"Only think of familiar household cues or boundaries that you've taught consistently. This isn't a test of right and wrong.",choices:["Clearly responds to the cue, stops straight away and usually doesn't continue.","Usually stops, although sometimes needs another reminder.","Sometimes stops and sometimes carries on; the response isn't very consistent.","Usually shows little response to the cue and continues the behaviour."]},
+{ id:"Q20",dim:"A FEW MORE THINGS",title:"When your dog is home alone for a usual period of time, how do they generally cope?",desc:"Think only of times you've been able to observe or reliably understand how they behave. If they've never been alone, choose Not observed.",choices:["Usually stays settled, resting or finding their own things to do.","May notice the departure at first, but usually settles down afterwards.","May keep looking for someone, waiting by the door or seeming unsettled.","May vocalise, pace, damage things or show other signs of distress and struggle to settle."]}
+];
+
+const trainingScreen=document.getElementById("trainingScreen");
+const questionScreen=document.getElementById("questionScreen");
+const completeScreen=document.getElementById("completeScreen");
+const trainingOptions=[...document.querySelectorAll(".training-option")];
+const followup=document.getElementById("trainingFollowup");
+const startButton=document.getElementById("startQuestions");
+const trainingBack=document.getElementById("trainingBack");
+const learnedButtons=[...document.querySelectorAll("[data-learned]")];
+let training=null, learned=null, index=0;
+const answers={};
+const profileKey="headtiltDogProfile";
+function savePreview(){
+  const payload={training,learned,answers,questionnaireVersion:"V1.5",savedAt:new Date().toISOString()};
+  try{sessionStorage.setItem("headtiltQuestionnairePreview",JSON.stringify(payload));}catch(e){}
+}
+function q05Applicable(){return training==="A"||training==="B"||(training==="C"&&learned==="yes");}
+function chooseTraining(value){
+  training=value;learned=null;
+  trainingOptions.forEach(b=>b.classList.toggle("selected",b.dataset.training===value));
+  followup.classList.toggle("hidden",value!=="C");
+  learnedButtons.forEach(b=>b.classList.remove("selected"));
+  startButton.disabled=true;
+  if(value==="A"||value==="B"||value==="D"){startButton.disabled=false;}
+  document.getElementById("trainingHint").textContent=value==="D"?"Q05 will be marked Not applicable because your dog may not have learned a relevant cue.":"This is background information only. It won't affect your dog's personality score.";
+  if(value==="C")document.getElementById("trainingHint").textContent="One quick clarification helps us decide whether Q05 applies.";
+}
+trainingOptions.forEach(b=>b.addEventListener("click",()=>chooseTraining(b.dataset.training)));
+learnedButtons.forEach(b=>b.addEventListener("click",()=>{
+  learned=b.dataset.learned;
+  learnedButtons.forEach(x=>x.classList.toggle("selected",x===b));
+  startButton.disabled=false;
+  document.getElementById("trainingHint").textContent=learned==="yes"?"Great — Q05 will be included.":"Q05 will be marked Not applicable.";
+}));
+trainingBack.addEventListener("click",()=>{window.location.href="meet-your-dog.html";});
+startButton.addEventListener("click",()=>{
+  if(!training)return;
+  if(training==="C"&&!learned)return;
+  if(!q05Applicable())answers.Q05={answer:"NA",score:null,status:"not_applicable"};
+  savePreview();trainingScreen.classList.add("hidden");questionScreen.classList.remove("hidden");renderQuestion();
+});
+function renderQuestion(){
+  const q=questions[index],num=index+1;
+  document.getElementById("questionCount").textContent="QUESTION "+String(num).padStart(2,"0")+" / 20";
+  document.getElementById("percent").textContent=Math.round(num/20*100)+"% COMPLETE";
+  document.getElementById("progressFill").style.width=(num/20*100)+"%";
+  document.getElementById("dimensionLabel").textContent=q.dim;
+  document.getElementById("questionTitle").textContent=q.title;
+  document.getElementById("questionDescription").textContent=q.desc;
+  const container=document.getElementById("answerOptions");container.innerHTML="";
+  const current=answers[q.id];
+  if(q.conditional&&!q05Applicable()){
+    const note=document.createElement("div");note.className="followup";note.innerHTML="<p>Not applicable</p><span style='font:12px/1.6 Arial,sans-serif;color:var(--muted)'>Based on the training background you provided, this question won't be scored.</span>";container.appendChild(note);
+    document.getElementById("answerHint").textContent="This question is skipped and won't count as a low score.";
+  }else{
+    q.choices.forEach((copy,i)=>container.appendChild(makeOption(String.fromCharCode(65+i),copy,current?.answer===String.fromCharCode(65+i),false)));
+    container.appendChild(makeOption("N/A","Not observed / Not applicable",current?.status==="unobserved"||current?.status==="not_applicable",true));
+    document.getElementById("answerHint").textContent="Choose the answer that best describes your dog's usual behaviour.";
+  }
+  document.getElementById("backButton").disabled=index===0;
+  updateNext();
+}
+function makeOption(letter,copy,selected,isNA){
+  const b=document.createElement("button");b.type="button";b.className="option"+(isNA?" na":"")+(selected?" selected":"");
+  const mark=isNA?"—":letter;
+  b.innerHTML='<span class="option-letter"></span><span class="option-copy"></span><span class="option-check">✓</span>';
+  b.querySelector(".option-letter").textContent=mark;b.querySelector(".option-copy").textContent=copy;
+  b.setAttribute("aria-pressed",selected?"true":"false");
+  b.addEventListener("click",()=>{
+    const q=questions[index];
+    if(isNA)answers[q.id]={answer:"NA",score:null,status:"unobserved"};
+    else answers[q.id]={answer:letter,score:null,status:"valid"};
+    [...document.querySelectorAll(".option")].forEach(x=>{x.classList.remove("selected");x.setAttribute("aria-pressed","false");});
+    b.classList.add("selected");b.setAttribute("aria-pressed","true");
+    savePreview();updateNext();
+  });
+  return b;
+}
+function hasAnswer(q){
+  if(q.id==="Q05"&&!q05Applicable())return true;
+  return !!answers[q.id];
+}
+function updateNext(){document.getElementById("nextButton").disabled=!hasAnswer(questions[index]);}
+document.getElementById("backButton").addEventListener("click",()=>{if(index>0){index--;renderQuestion();}});
+document.getElementById("nextButton").addEventListener("click",()=>{
+  if(!hasAnswer(questions[index]))return;
+  if(index<questions.length-1){index++;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}
+  else{savePreview();questionScreen.classList.add("hidden");completeScreen.classList.remove("hidden");}
+});
+document.getElementById("reviewButton").addEventListener("click",()=>{index=0;completeScreen.classList.add("hidden");questionScreen.classList.remove("hidden");renderQuestion();});
+</script>
+</body>
+</html>
