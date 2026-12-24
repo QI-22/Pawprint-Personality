@@ -173,7 +173,7 @@ function showPage(page){document.body.classList.add('flowing');const content=pag
 window.addEventListener('message',event=>{if(event.source!==flowFrame.contentWindow||!event.data||event.data.type!=='headtilt-route')return;const next=event.data.page;if(['meet','questionnaire','report'].includes(next))showPage(next)});
 const accessForm=document.getElementById('accessForm'),accessCode=document.getElementById('accessCode'),statusMessage=document.getElementById('message');
 const VERIFY_CODE_URL='https://lijotjxzdkjonmpjxmte.supabase.co/functions/v1/verify-access-code';
-accessCode.addEventListener('input',()=>{accessCode.value=accessCode.value.toUpperCase().replace(/\\s+/g,'')});
+accessCode.addEventListener('input',()=>{accessCode.value=accessCode.value.toUpperCase().replace(/\s+/g,'')});
 accessForm.addEventListener('submit',async event=>{
   event.preventDefault();
   const code=accessCode.value.trim().toUpperCase();
@@ -205,8 +205,6 @@ accessForm.addEventListener('submit',async event=>{
     button.textContent='UNLOCK YOUR ASSESSMENT  →';
   }
 });
-accessCode.addEventListener('input',()=>{accessCode.value=accessCode.value.toUpperCase().replace(/\s+/g,'')});
-accessForm.addEventListener('submit',event=>{event.preventDefault();if(!accessCode.value.trim()){statusMessage.textContent='Please enter the access code from your Etsy purchase.';accessCode.focus();return}statusMessage.textContent='Preview mode — secure code verification is not connected yet.';showPage('meet')});
 </script>
 </body>
 </html>
