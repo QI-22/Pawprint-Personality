@@ -153,7 +153,6 @@ h1{margin:0 auto;text-align:center;font-size:clamp(25px,3.5vw,33px);font-weight:
       <p class="helper" id="answerHint" aria-live="polite">Choose the answer that best describes your dog's usual behaviour.</p>
       <div class="nav">
         <button class="nav-btn" type="button" id="backButton">← BACK</button>
-        <button class="nav-btn primary" type="button" id="nextButton" disabled>CONTINUE →</button>
       </div>
     </div>
     <p class="footer-note">A little discovery, a lot of wagging.</p>
@@ -242,7 +241,6 @@ function renderQuestion(){
   container.appendChild(makeOption("N/A","Not observed / Not applicable",current?.status==="unobserved"||current?.status==="not_applicable",true));
   document.getElementById("answerHint").textContent="Choose the answer that best describes your dog's usual behaviour.";
   document.getElementById("backButton").disabled=index===0;
-  updateNext();
 }
 function makeOption(letter,copy,selected,isNA){
   const b=document.createElement("button");b.type="button";b.className="option"+(isNA?" na":"")+(selected?" selected":"");
@@ -256,18 +254,20 @@ function makeOption(letter,copy,selected,isNA){
     else answers[q.id]={answer:letter,score:null,status:"valid"};
     [...document.querySelectorAll(".option")].forEach(x=>{x.classList.remove("selected");x.setAttribute("aria-pressed","false");});
     b.classList.add("selected");b.setAttribute("aria-pressed","true");
-    savePreview();updateNext();
+    savePreview();
+    if(index<questions.length-1){
+      index++;
+      renderQuestion();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }else{
+      savePreview();
+      questionScreen.classList.add("hidden");
+      completeScreen.classList.remove("hidden");
+    }
   });
   return b;
 }
-function hasAnswer(q){return !!answers[q.id];}
-function updateNext(){document.getElementById("nextButton").disabled=!hasAnswer(questions[index]);}
 document.getElementById("backButton").addEventListener("click",()=>{if(index>0){index--;renderQuestion();}});
-document.getElementById("nextButton").addEventListener("click",()=>{
-  if(!hasAnswer(questions[index]))return;
-  if(index<questions.length-1){index++;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}
-  else{savePreview();questionScreen.classList.add("hidden");completeScreen.classList.remove("hidden");}
-});
 const savedProfile=(()=>{try{return JSON.parse(sessionStorage.getItem(profileKey)||"{}");}catch(e){return {};}})();
 document.getElementById("recipientName").textContent=savedProfile.dogName||"your dog";
 document.getElementById("openStoryButton").addEventListener("click",()=>{
