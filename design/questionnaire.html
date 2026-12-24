@@ -138,7 +138,7 @@ h1{margin:0 auto;text-align:center;font-size:clamp(25px,3.5vw,33px);font-weight:
         <button class="training-option" data-training="D" type="button"><span class="num">04</span><span><strong>Little or no training yet</strong></span></button>
       </div>
       
-      <div class="nav"><button class="nav-btn" type="button" id="trainingBack">← BACK</button><button class="nav-btn primary" type="button" </div>
+      <div class="nav"><button class="nav-btn" type="button" id="trainingBack">← BACK</button><button class="nav-btn primary" type="button" id="startQuestions" disabled>START QUESTIONS →</button></div>
     </div>
   </div>
 
@@ -153,7 +153,6 @@ h1{margin:0 auto;text-align:center;font-size:clamp(25px,3.5vw,33px);font-weight:
       <p class="helper" id="answerHint" aria-live="polite">Choose an answer to move to the next question automatically.</p>
       <div class="nav">
         <button class="nav-btn" type="button" id="backButton">← BACK</button>
-        <button class="nav-btn primary" type="button" 
       </div>
     </div>
     <p class="footer-note">A little discovery, a lot of wagging.</p>
@@ -208,6 +207,7 @@ const trainingScreen=document.getElementById("trainingScreen");
 const questionScreen=document.getElementById("questionScreen");
 const completeScreen=document.getElementById("completeScreen");
 const trainingOptions=[...document.querySelectorAll(".training-option")];
+const startButton=document.getElementById("startQuestions");
 const trainingBack=document.getElementById("trainingBack");
 let training=null, index=0;
 const answers={};
@@ -216,20 +216,20 @@ function savePreview(){
   const payload={training,answers,questionnaireVersion:"V1.5",savedAt:new Date().toISOString()};
   try{sessionStorage.setItem("headtiltQuestionnairePreview",JSON.stringify(payload));}catch(e){}
 }
-function beginQuestions(){
+function chooseTraining(value){
+  training=value;
+  trainingOptions.forEach(b=>b.classList.toggle("selected",b.dataset.training===value));
+  startButton.disabled=false;
+}
+trainingOptions.forEach(b=>b.addEventListener("click",()=>chooseTraining(b.dataset.training)));
+trainingBack.addEventListener("click",()=>{window.location.href="meet-your-dog.html";});
+startButton.addEventListener("click",()=>{
   if(!training)return;
   savePreview();
   trainingScreen.classList.add("hidden");
   questionScreen.classList.remove("hidden");
   renderQuestion();
-}
-function chooseTraining(value){
-  training=value;
-  trainingOptions.forEach(b=>b.classList.toggle("selected",b.dataset.training===value));
-  beginQuestions();
-}
-trainingOptions.forEach(b=>b.addEventListener("click",()=>chooseTraining(b.dataset.training)));
-trainingBack.addEventListener("click",()=>{window.location.href="meet-your-dog.html";});
+});
 function renderQuestion(){
   const q=questions[index],num=index+1;
   document.getElementById("questionCount").textContent="QUESTION "+String(num).padStart(2,"0")+" / 20";
@@ -258,7 +258,7 @@ function makeOption(letter,copy,selected,isNA){
     [...document.querySelectorAll(".option")].forEach(x=>{x.classList.remove("selected");x.setAttribute("aria-pressed","false");});
     b.classList.add("selected");b.setAttribute("aria-pressed","true");
     savePreview();
-    window.setTimeout(advanceQuestion,220);
+    advanceQuestion();
   });
   return b;
 }
