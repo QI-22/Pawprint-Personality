@@ -172,6 +172,39 @@ const flowFrame=document.getElementById('flowFrame');
 function showPage(page){document.body.classList.add('flowing');const content=page==='meet'?PAGE_MEET:page==='questionnaire'?PAGE_QUESTIONNAIRE:PAGE_REPORT;flowFrame.title=page==='meet'?'Meet Your Dog':page==='questionnaire'?'HeadTilt Questionnaire':'Personality Report';flowFrame.srcdoc=content;}
 window.addEventListener('message',event=>{if(event.source!==flowFrame.contentWindow||!event.data||event.data.type!=='headtilt-route')return;const next=event.data.page;if(['meet','questionnaire','report'].includes(next))showPage(next)});
 const accessForm=document.getElementById('accessForm'),accessCode=document.getElementById('accessCode'),statusMessage=document.getElementById('message');
+const VERIFY_CODE_URL='https://lijotjxzdkjonmpjxmte.supabase.co/functions/v1/verify-access-code';
+accessCode.addEventListener('input',()=>{accessCode.value=accessCode.value.toUpperCase().replace(/\\s+/g,'')});
+accessForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const code=accessCode.value.trim().toUpperCase();
+  if(!code){statusMessage.textContent='Please enter the access code from your Etsy purchase.';accessCode.focus();return}
+  const button=document.getElementById('unlockButton');
+  button.disabled=true;
+  button.textContent='CHECKING YOUR CODE…';
+  statusMessage.textContent='Checking your access code…';
+  try{
+    const response=await fetch(VERIFY_CODE_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({code})
+    });
+    const result=await response.json();
+    if(!response.ok||!result.valid){
+      statusMessage.textContent=result.message||'We could not verify that code. Please check it and try again.';
+      accessCode.focus();
+      return;
+    }
+    sessionStorage.setItem('headtiltAccessCode',code);
+    sessionStorage.setItem('headtiltAccessStatus',result.status);
+    statusMessage.textContent='Your code is verified. Let’s meet your dog.';
+    showPage('meet');
+  }catch(error){
+    statusMessage.textContent='We could not connect to verify your code. Please try again in a moment.';
+  }finally{
+    button.disabled=false;
+    button.textContent='UNLOCK YOUR ASSESSMENT  →';
+  }
+});
 accessCode.addEventListener('input',()=>{accessCode.value=accessCode.value.toUpperCase().replace(/\s+/g,'')});
 accessForm.addEventListener('submit',event=>{event.preventDefault();if(!accessCode.value.trim()){statusMessage.textContent='Please enter the access code from your Etsy purchase.';accessCode.focus();return}statusMessage.textContent='Preview mode — secure code verification is not connected yet.';showPage('meet')});
 </script>
